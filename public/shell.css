@@ -16,8 +16,8 @@ button:hover,a:hover{color:var(--accent)}
 #bar:after{bottom:0}
 #instruments:before{top:0}
 #bar button{height:38px}
-.brand{font-family:var(--serif);font-size:clamp(29px,2.38vw,41px);letter-spacing:-.04em;gap:13px;font-weight:400}
-.brand img{width:1.48em;height:1.48em}
+.brand{font-family:var(--serif);font-size:clamp(29px,2.38vw,41px);letter-spacing:-.04em;gap:.31em;font-weight:400}
+.brand img{width:1.03em;height:1.03em}
 .switcher{display:flex;position:absolute;left:50%;transform:translateX(-50%);gap:6px}
 .space,.locale,time,kbd,.readout,.back,.edition{font:12px var(--mono);letter-spacing:.065em}
 .space{color:#b6b8b9;position:relative;width:41px;border-radius:4px;background:linear-gradient(#1d1f22,#141518);box-shadow:inset 0 1px #ffffff1f,0 2px 2px #0006}
@@ -160,7 +160,7 @@ textarea{width:100%;display:block;resize:vertical;min-height:120px;height:33vh;p
 @media(max-width:700px),(max-aspect-ratio:4/5){
   :root{--top:clamp(54px,8vh,75px);--pad:5vw;--floor:clamp(56px,8vh,78px);--list:clamp(170px,26vh,250px)}
   #bar{gap:12px}#bar time{font-size:11px;padding-left:12px}
-  .brand{gap:7px;font-size:24px}.brand img{width:34px;height:34px}
+  .brand{gap:7px;font-size:24px}
   #bar .locale{width:24px}
   #field{inset:var(--top) 0 calc(var(--floor) + var(--list))}
   #orbit{inset:auto var(--pad) var(--floor);height:var(--list);display:grid;grid-template-columns:repeat(2,1fr);column-gap:4.7vw;grid-auto-rows:1fr}

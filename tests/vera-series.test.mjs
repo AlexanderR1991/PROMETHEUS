@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {parseTable,summarize} from "../src/lib/vera-series.mjs";
+import {parseTable,summarize} from "../archive/vera/lib/vera-series.mjs";
 
 test("quoted labels, German decimals, BOM and missing cells stay aligned",()=>{
   const text='\uFEFF"Ort, Name";Höhe;Tiefe;Info\r\n"Ufer; ""A""";1.234,56;0;ja\r\n"Elbe\nB";;-0,5;nein\r\nC;-3,1e2;NA;ja';

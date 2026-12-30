@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {stackAfter,clampPosition,respond} from "../src/lib/vera-desk.mjs";
-import {stars,paint} from "../src/lib/vera-universe.mjs";
+import {stackAfter,clampPosition,respond} from "../archive/vera/lib/vera-desk.mjs";
+import {stars,paint} from "../archive/vera/lib/vera-universe.mjs";
 
 test("the desktop keeps exactly one instance per application",()=>{
   const base=["vera","files","terminal"];

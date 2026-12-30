@@ -1,22 +1,28 @@
 ---
-name: Experiment · Versuch
-about: Propose a design or describe an obstacle. Auch ohne Code.
+name: Beobachtung oder Idee · Observation or idea
+about: Ein Problem oder einen Versuch beschreiben. No code needed.
 title: ""
 ---
 
-## Aufgabe / Task
+<!-- Deutsch oder Englisch reicht. Bitte keine persönlichen Daten.
+Use either language. Remove personal details before posting. -->
 
-Was wolltest du tun? What were you trying to do?
+## Aufgabe · Task
 
-## Versuch / Reproduction
+Was wolltest du tun? Wer braucht das?
+What were you trying to do? Who needs this?
 
-Welche Schritte zeigen den Unterschied? Which steps show the difference?
-Optionaler Profil-Link / Optional design link
+## Nachstellen · Reproduce
 
-## Gegenprobe / Trade-off
+Wo hast du es versucht? Nenne Browser oder VM, Version und Schritte.
+Where did you try it? Include browser or VM, version and steps.
 
-Wer könnte es schwerer haben? Who might find it harder?
+## Ergebnis · Outcome
 
-## Ergebnis / Outcome
+Was hast du erwartet, was ist passiert und woran erkennst du eine Verbesserung?
+What did you expect, what happened and how would you recognise an improvement?
 
-Woran erkennen wir eine Verbesserung? What would count as an improvement?
+## Gegenprobe · Cross-check
+
+Optional — Wann funktioniert es anders? Für wen könnte die Änderung ein Nachteil sein?
+Optional — When does it behave differently? Who might be worse off after a change?

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {examples,horizon,limit,plan} from "../src/lib/vera-space.mjs";
-import {insights} from "../src/lib/vera-insights.mjs";
+import {examples,horizon,limit,plan} from "../archive/vera/lib/vera-space.mjs";
+import {insights} from "../archive/vera/lib/vera-insights.mjs";
 
 const note=(minutes,weight=1,extra={})=>({
   title:"Not part of the word count",note:"",done:false,pinned:false,minutes,weight,...extra

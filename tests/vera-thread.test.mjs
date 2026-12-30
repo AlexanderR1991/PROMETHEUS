@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {parts, turns, point, threadPath} from "../src/lib/vera-thread.mjs";
+import {parts, turns, point, threadPath} from "../archive/vera/lib/vera-thread.mjs";
 
 const tau = 2*Math.PI;
 test("six sixty-degree rotations join at the same position and tangent, including the last seam", () => {

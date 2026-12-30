@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {angles,camera,eclipse,eclipseStars} from "../src/lib/vera-eclipse.mjs";
+import {angles,camera,eclipse,eclipseStars} from "../archive/vera/lib/vera-eclipse.mjs";
 
 test("the camera preserves length and the depth follows the x-axis rotation",()=>{
   assert.deepEqual(angles,[0,37,73]);

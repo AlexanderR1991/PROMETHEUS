@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { people, orbit, divisors, profile, desktops, hosts, tools, match, cases, checkCase, restart, change } from "../src/lib/vera-os.mjs";
+import { people, orbit, divisors, profile, desktops, hosts, tools, match, cases, checkCase, restart, change } from "../archive/vera/lib/vera-os.mjs";
 
 test("human paths close exactly at the claimed period", () => {
   assert.equal(people,1200);
@@ -62,8 +62,8 @@ test("the public version has direct links, two locales and no private viewer",()
   const presentation=file("src/components/VeraOSPage.astro");
   assert.doesNotMatch(presentation,/chatgpt\.com|visualize:|<iframe/);
   assert.match(file("src/layouts/SiteLayout.astro"),/href=\{playground\(lang\)\}/);
-  assert.match(file("src/components/VeraOSLink.astro"),/pathFor\(lang,"vera-os"\)/);
-  assert.match(presentation,/Wie aus uns ein Linux wird/);
+  assert.match(file("archive/vera/components/VeraOSLink.astro"),/pathFor\(lang,"vera-os"\)/);
+  assert.match(presentation,/Was muss ein gutes Linux können?/);
   for(const lang of ["de","en"]) assert.ok(file("src/pages/"+lang+"/vera-os.astro").includes('lang="'+lang+'"'));
   for(const chapter of ["vorschau","schreibtisch","entwicklung","einheit","vollkommen","profil","desktop","neustart","rueckweg","mitbauen"])
     assert.ok(presentation.includes('id="'+chapter+'"'));

@@ -28,7 +28,9 @@ jobs:
           test -s dist/index.html
           test -s dist/de/vera-os/index.html
           test -s dist/en/vera-os/index.html
-          test -s dist/eclipse.webp
+          test -s dist/singularity.svg
+          test -s dist/trials.js
+          test ! -e dist/profiles.js
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

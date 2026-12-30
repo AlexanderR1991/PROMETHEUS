@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test tests/*.test.mjs tests/*.test.cjs boot/check.test.cjs
       - run: npm run build
+      - run: npm run test:desktop
       - name: Check both editions and the new desktop
         run: |
           test -s dist/index.html

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {compare,options,people,strand,namesFor,verdict} from "../src/lib/vera-unity.mjs";
+import {compare,options,people,strand,namesFor,verdict} from "../archive/vera/lib/vera-unity.mjs";
 
 test("one desktop and free choice use the same five preferences",()=>{
   const {one,many}=compare();
@@ -60,12 +60,11 @@ test("all 28 offers match an independent set enumeration, each person at most on
   }
 });
 
-test("the reusable slim link leads to the trial, with both workspaces still reachable",()=>{
-  const view=name=>readFileSync(new URL("../src/components/"+name+".astro",import.meta.url),"utf8");
+test("the archived ribbon points to the stable bilingual route without embedding a desktop",()=>{
+  const view=name=>readFileSync(new URL("../archive/vera/components/"+name+".astro",import.meta.url),"utf8");
   assert.equal(view("VeraOSLink").match(/pathFor\(lang,"vera-os"\)/g)?.length,1);
   assert.doesNotMatch(view("VeraOSLink"),/VeraSpace|VeraWorlds|VeraDesk/);
   assert.doesNotMatch(view("VeraOSLink"),/<canvas|<script/);
   assert.match(view("VeraOSLink"),/Ein vereintes Linux","A united Linux/);
-  assert.match(view("VeraOSPage"),/<VeraUnity [^>]+>[\s\S]+id="vorschau">[\s\S]+<VeraSpace [\s\S]+id="entwicklung">[\s\S]+<VeraWorlds /);
   assert.doesNotMatch(view("VeraSpace"),/<h1|<Heading/);
 });

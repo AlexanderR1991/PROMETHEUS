@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {plan,examples,readSpace,snapshot,remaining} from "../src/lib/vera-space.mjs";
-import {camera,filament,tau,minutesForDrag} from "../src/lib/vera-filaments.mjs";
+import {plan,examples,readSpace,snapshot,remaining} from "../archive/vera/lib/vera-space.mjs";
+import {camera,filament,tau,minutesForDrag} from "../archive/vera/lib/vera-filaments.mjs";
 
 test("the first 25 minutes make two notes reachable without pretending that 30 minutes fit",()=>{
   for(const lang of ["de","en"]) {

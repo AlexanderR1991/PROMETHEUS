@@ -1,5 +1,7 @@
 ---
 import {base, pathFor, playground, repository, veraRepository} from "../lib/paths.mjs";
+import "../styles/handbook.css";
+
 const {lang,slug,description,pageTitle,ogImage,ogImageAlt}=Astro.props;
 const de=lang==="de", other=de?"en":"de";
 const title=pageTitle+" · PROMETHEUS";
@@ -23,41 +25,34 @@ const url=(path:string)=>new URL(path,Astro.site);
   {["de","en"].map(locale=><link rel="alternate" hreflang={locale} href={url(pathFor(locale,slug))} />)}
   <title>{title}</title>
 </head>
-<body class="vera-site vera-site--inner">
-  <nav class="lab-nav" aria-label="Navigation">
-    <a href={playground(lang)} data-playground>← Singularity</a>
-    <a href={repository}>GitHub</a>
+<body>
+  <nav aria-label="Navigation">
+    <a class="brand" href={playground(lang)} data-playground>
+      <img src={base+"singularity.svg"} width="40" height="40" alt="" />
+      Singularity
+    </a>
+    <a href={repository}>GitHub
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M2 10 10 2M3 2h7v7" />
+      </svg>
+    </a>
     <a href={pathFor(other,slug)} data-language lang={other} hreflang={other}
        aria-label={de?"English":"Deutsch"}>{other.toUpperCase()}</a>
   </nav>
   <main id="inhalt"><slot/></main>
-  <footer class="lab-nav">
-    <a href={playground(lang)}>← {de?"Zum Spielplatz":"Back to playground"}</a>
-    <span>{de?"Weiterentwickelt aus":"Adapted from"} <a href={veraRepository+"/tree/60513cea30f5ea051d7be9f224db001f083b2c47"}>Vera OS</a>
+  <footer>
+    <a href={playground(lang)}>← {de?"Zum Orbit":"Back to orbit"}</a>
+    <span>{de?"Entstanden aus":"Adapted from"} <a href={veraRepository+"/tree/60513cea30f5ea051d7be9f224db001f083b2c47"}>Vera OS</a>
       · <a href={repository+"/blob/main/LICENSING.md"}>{de?"Lizenzen":"Licences"}</a></span>
   </footer>
+  <script>
+    const language=document.querySelector<HTMLAnchorElement>("[data-language]");
+    function keepChapter(){
+      if(language) language.hash=location.hash;
+    }
+    keepChapter();
+    window.addEventListener("hashchange",keepChapter);
+    window.addEventListener("pageshow",keepChapter);
+  </script>
 </body>
 </html>
-<style is:global>
-  :root {
-    --sans:system-ui,sans-serif; --serif:Georgia,serif; --vera-mono:ui-monospace,monospace;
-    --vera-paper:#f0f3f5; --vera-dim:#bdc8d2; --vera-line:#343f4c; --vera-ice:#a3dcff;
-    --vera-signal:#ffb589; --vera-ink:#06090d; --vera-panel:#0e171c;
-    color-scheme:dark; background:var(--vera-ink); color:var(--vera-paper); font:100%/1.5 var(--sans);
-  }
-  *,*::before,*::after {box-sizing:border-box}
-  body {margin:0}
-  [hidden] {display:none!important}
-  a {color:inherit;text-underline-offset:.2em}
-  button,input,select,textarea {font:inherit}
-  button,summary {cursor:pointer}
-  :focus-visible {outline:2px solid var(--vera-signal);outline-offset:3px}
-  .container,.lab-nav {width:min(90%,1170px);margin-inline:auto}
-  .lab-nav {display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;padding:.5rem 0;color:var(--vera-dim);font-size:.875rem}
-  nav.lab-nav {border-bottom:1px solid var(--vera-line)}
-  .lab-nav>a {display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-  .lab-nav>a:first-child {margin-right:auto;letter-spacing:.07em;color:var(--vera-signal);font-weight:600}
-  .lab-nav a:hover {color:white;text-decoration:underline}
-  footer.lab-nav {padding-bottom:2rem}
-  @media print {.lab-nav {display:none}}
-</style>

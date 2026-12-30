@@ -5,7 +5,7 @@
  */
 (() => {
 'use strict';
-const { PI, cos, sin, sqrt, abs, pow, min, max, exp } = Math;
+const { PI, cos, sin, pow, min, max, exp } = Math;
 const tau=2*PI, rad=PI/180, count=1200;
 const clamp=(v,a,b)=>max(a,min(v,b));
 function randomSequence(seed) {
@@ -18,46 +18,35 @@ function lens(r, a, tilt, branch=1) {
   const dy=weight*exp(-0.49*x*x)*(.98+.14/r);
   return [x,branch===1?y-dy:-y*.52+dy*.91];
 }
-function knot(a,b) {
-  const phi=a*3+b, r=1.28+.57*cos(phi);
-  return [r*cos(2*a),r*sin(2*a),.77*sin(phi)];
-}
-function fibonacci(i,n=count) {
-  const y=1-(2*i+1)/n, r=sqrt(1-y*y),a=i*PI*(3-sqrt(5));
-  return [r*cos(a)*1.62, y*1.62,r*sin(a)*1.62];
-}
-function turn([x,y,z],yaw,pitch) {
-  const u=x*cos(yaw)+z*sin(yaw),v=z*cos(yaw)-x*sin(yaw);
-  return [u,y*cos(pitch)-v*sin(pitch),v*cos(pitch)+y*sin(pitch)];
-}
+const start=Object.freeze({tilt:sin(23*rad),rotation:-.245,scale:.67});
 function mount({base,live,measure}) {
   const ctx=base.getContext('2d'), light=live.getContext('2d');
   if(!ctx||!light) return null;
-  let kind='horizon', tilt=.21, rotation=-.245, scale=1, width,height,unit,cx,cy,dpr,outer;
-  let frame=0, last=0,time=0,active=true, drag=null, highlighted=null, colour='#ffac70',queued=0;
+  let {tilt,rotation,scale}=start;
+  let width,height,unit,cx,cy,dpr,outer;
+  let frame=0, last=0,time=0,active=true, drag=null, highlighted=null, colour='#ff813e',queued=0;
   let painted='';
-  const moving=[],points=[];
+  const moving=[];
   const compact=matchMedia('(max-width: 700px), (max-aspect-ratio: 4/5)');
   const sample=randomSequence(77);
   for(let i=0;i<count;i++){
     const r=1.55+sample()**1.7*2.7;
     moving.push([r,tau*sample(),sample(),sample()]);
-    points.push(fibonacci(i));
   }
   function geometry(){
     const area=base.getBoundingClientRect();
     if(!area.width||!area.height)return;
     const work=document.body.dataset.mode==='work';
     const ratio=min(window.devicePixelRatio||1,2,2600/area.width);
-    const key=[area.width,area.height,ratio,work,compact.matches,kind,kind==='bloom'?colour:''].join('/');
+    const key=[area.width,area.height,ratio,work,compact.matches].join('/');
     if(key===painted)return;
     painted=key;
     width=area.width;height=area.height;dpr=ratio;
     for(const canvas of [base,live]){
       canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     }
-    cx=work&&!compact.matches?width*.677:width*.5;cy=height*.5;
-    outer=min(height*.431,width*(compact.matches?.357:.302));
+    cx=work&&!compact.matches?width*.753:width*.5;cy=height*.5;
+    outer=min(height*.431,width*(work?.207:compact.matches?.357:.302));
     unit=outer*.398;
     const root=document.documentElement.style;
     root.setProperty('--radius',outer+'px');
@@ -163,29 +152,6 @@ function mount({base,live,measure}) {
     glow(c,x,y,R*.52,'#d78b583d');glow(c,x,y,R*.17,'#ffe7c680');glow(c,x,y,R*.045,'#ffffff');
     line(c,x-R*.32,y,x+R*.32,y,'#fff5dda3',.49);
   }
-  function drawKnot(c,R,preview){
-    const num=preview?32:174;
-    for(let k=0;k<num;k++){
-      const f=k/num,phase=f*tau;
-      c.beginPath();
-      for(let j=0;j<=420;j++){
-        const [x,y]=turn(knot(j*tau/420,phase),0,tilt-.28);
-        c.lineTo(x*R,y*R);
-      }
-      c.strokeStyle=k%11===0?colour+'a0':'rgba(216,225,236,'+(.08+.17*cos(3*phase)**4)+')';
-      c.lineWidth=preview?1.12:.45;c.stroke();
-    }
-  }
-  function drawSphere(c,R){
-    const projected=points.map(p=>turn(p,rotation,tilt));
-    for(let i=0;i<count;i++){
-      const [x,y,z]=projected[i], [u,v]=projected[(i+37)%count];
-      line(c,x*R,y*R,u*R,v*R,z>0?'#dbe5ed3c':'#dbe5ed10',.58);
-      c.fillStyle=z>0?'#ecf2f5':'#d0dbe948';
-      const s=z>0?1.55:.87;c.fillRect(x*R-s/2,y*R-s/2,s,s);
-    }
-    circle(c,0,0,R*1.62,'#eef6fb92',.8);
-  }
   function camera(c){
     c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,width,height);
   }
@@ -193,7 +159,7 @@ function mount({base,live,measure}) {
     if(!width||!height)return;
     camera(ctx);field();
     ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
-    ({horizon:drawLens,bloom:drawKnot,sphere:drawSphere})[kind](ctx,unit*scale,preview);
+    drawLens(ctx,unit*scale,preview);
     ctx.restore();measure?.(Math.round(Math.asin(tilt)/rad),scale); animate();
   }
   function animate(){
@@ -208,19 +174,11 @@ function mount({base,live,measure}) {
     }
     c.rotate(rotation);const R=unit*scale;
     for(let i=0;i<count;i++){
-      const [r,a,b,v]=moving[i];let x,y,d;
-      if(kind==='horizon'){
-        [x,y]=lens(r,a+time*.53/(r**1.5),tilt);
-        y+=(v-.5)*.24;
-        if(x*x+y*y<1)continue;
-        d=b*b;
-      }else if(kind==='bloom'){
-        const [u,h,z]=turn(knot(a+time*.096,b*tau),0,tilt-.28);
-        x=u;y=h;d=(z+.98)/2;
-      }else{
-        const p=points[i],q=points[(i+37)%count],s=(time*.16+v)%1;
-        [x,y,d]=turn(p.map((x,j)=>x+(q[j]-x)*s),rotation,tilt);d=(d+1.7)/3.4;
-      }
+      const [r,a,b,v]=moving[i];
+      let [x,y]=lens(r,a+time*.53/(r**1.5),tilt);
+      y+=(v-.5)*.24;
+      if(x*x+y*y<1)continue;
+      const d=b*b;
       const s=.45+1.18*d;
       c.fillStyle=i%11===0?colour:'#f4f4f2';c.globalAlpha=clamp(.17+.75*d,0,1);
       c.fillRect(x*R,y*R,s,s);
@@ -256,7 +214,7 @@ function mount({base,live,measure}) {
     drag.x=e.clientX;drag.y=e.clientY;
   };
   base.onlostpointercapture=e=>{if(e.pointerId===drag?.id){drag=null;queue()}};
-  function zoom(d){scale=clamp(scale+d,.67,1.31);queue()}
+  function zoom(d){scale=clamp(scale+d,.48,1.31);queue()}
   base.onwheel=e=>{
     if(e.ctrlKey||e.metaKey)return;
     e.preventDefault();zoom(-.05*Math.sign(e.deltaY));
@@ -266,17 +224,11 @@ function mount({base,live,measure}) {
   observer.observe(base);
   geometry();schedule();
   return {
-    set(form,on,tint){
-      const changed=tint!==colour;
-      kind=form;active=on;colour=tint;
-      geometry();
-      if(changed)animate();
-      schedule();
-    },
+    set(on){active=on;geometry();schedule()},
     select(angle){highlighted=angle===null?null:angle*rad;animate()},
-    reset(){rotation=-.245;tilt=.21;scale=1;time=0;paint()},
+    reset(){({rotation,tilt,scale}=start);time=0;paint()},
     orient,zoom
   };
 }
-globalThis.Singularity={mount,lens,knot,fibonacci,turn,count};
+globalThis.Singularity={mount,lens,start,count};
 })();

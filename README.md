@@ -1,50 +1,51 @@
 # PROMETHEUS
 
-[**Spielplatz öffnen**](https://alexanderr1991.github.io/PROMETHEUS/) · [**English playground**](https://alexanderr1991.github.io/PROMETHEUS/?lang=en) · [Mitbauen / Contribute](CONTRIBUTING.md) · [Vera](https://github.com/AlexanderR1991/Vera)
+[**Singularity öffnen**](https://alexanderr1991.github.io/PROMETHEUS/) · [English](https://alexanderr1991.github.io/PROMETHEUS/?lang=en) · [Bauplan](https://alexanderr1991.github.io/PROMETHEUS/de/vera-os/) · [Mitbauen](CONTRIBUTING.md) · [Vera](https://github.com/AlexanderR1991/Vera)
 
-## Singularity
+**Wie bauen wir ein Linux, das Menschen verstehen, prüfen und reparieren können?**
 
-**Wie würdest du einen Computer bedienen, wenn du noch nie einen Desktop gesehen hättest?**
+Ein Update scheitert kurz vor einer Präsentation. Du willst weiterarbeiten. Kann das System die letzte funktionierende Version starten? Bleiben deine Dateien erhalten? Die erste Frage können wir im Modell prüfen. Die zweite ist für einen echten Rechner offen.
 
-Sieben Werkzeuge liegen um einen dunklen Mittelpunkt. Öffne die **Notizen**, schreib eine Idee auf und drücke **Esc**. Zurück im Orbit erkennst du das offene Fenster am farbigen Punkt. Klickst du darauf, bist du wieder bei deinem Gedanken.
+[![Singularity mit sieben Werkzeugen auf einer Umlaufbahn](public/singularity.jpg)](https://alexanderr1991.github.io/PROMETHEUS/)
 
-[![Die Oberfläche Singularity mit sieben Werkzeugen auf einer Umlaufbahn](public/singularity.jpg)](https://alexanderr1991.github.io/PROMETHEUS/)
+## Was funktioniert heute?
 
-### Drei Formen
+| Stand | Was du tun kannst | Grenze |
+| --- | --- | --- |
+| [Linux in QEMU](boot/README.md) | Eine eigene ISO bauen, mit BIOS und UEFI starten und die Konsole bedienen. | Die VM arbeitet im RAM. Es gibt keinen Installer und keine grafische Linux-Sitzung. |
+| [Singularity im Browser](https://alexanderr1991.github.io/PROMETHEUS/#studio) | Einen Fehlstart nachstellen, App-Rechte widerrufen und Beobachtungen notieren. | Beispieldaten und simulierte Systemstände. Der Browser steuert die VM nicht. |
+| [Offener Vorschlag 0001](docs/0001-wayland.md) | Einen Test für eine Wayland-Sitzung ohne Root-Rechte entwerfen. | Ob die Konsole nach einem Ausfall der Grafik erreichbar bleibt, muss erst ein Versuch zeigen. |
 
-Ziehe die Grafik zum Drehen und Kippen. Das Mausrad oder die Tasten **+** und **−** ändern die Größe. Die Pfeiltasten ändern die Blickrichtung. Du kannst die Bewegung anhalten. Die Einstellung für reduzierte Bewegung deines Systems hat Vorrang.
+## In fünf Minuten mitmachen
 
-- **Horizont** zeichnet Lichtspuren um ein dunkles Zentrum. Die Krümmung ist eine gestalterische Annäherung.
-- **Resonanz** überlagert räumliche Kurven mit zwei Umläufen und drei Schwingungen.
-- **Sphäre** verbindet 1.200 Punkte auf einer Kugel. Jeder Schritt springt um 37 Stellen weiter. Probiere im Terminal `36` und `37`. Warum erreicht eine Route nur 100 Punkte und die andere alle 1.200?
+1. Öffne [App-Rechte](https://alexanderr1991.github.io/PROMETHEUS/#access). Wähle **Von vorn**, dann **Zugriff testen** und **Einmal**. Fragt die Galerie beim nächsten Zugriff wieder?
+2. Öffne das [Labor](https://alexanderr1991.github.io/PROMETHEUS/#lab). Prüfe die Schritte einzeln im Ergebnis. Suche eine Ausnahme. Probiere zum Beispiel einen Wechsel der App und danach einen Widerruf.
+3. Ergänze einen vorhandenen Bericht oder öffne über [Mitbauen](https://alexanderr1991.github.io/PROMETHEUS/#share) einen Entwurf. Eine zweite Person kann deine Schritte prüfen. Beschreibe auch mögliche Nachteile.
 
-Die [Zeichenfunktionen](public/gravity.js) laufen lokal im Browser. Auf schmalen Bildschirmen findest du die Werkzeuge unter der Grafik.
+Mit **Strg+K** oder einem Klick ins Zentrum öffnest du die Suche. **Esc** führt zum Orbit zurück. Auf großen Bildschirmen merken sich die drei Arbeitsflächen jeweils das zuletzt gewählte Werkzeug. **Alt+1** bis **Alt+3** wechselt zwischen ihnen. Ziehen und Pfeiltasten drehen den Horizont. Mausrad, **+** und **−** ändern die Ansicht. Eine Pause bleibt lokal gespeichert. Frühere Designlinks öffnen den einheitlichen Orbit.
 
-## Mitmachen
-
-| Ich möchte … | So geht es |
-| --- | --- |
-| Einen Desktop gestalten | In der Werkstatt Dock, Taskleiste oder Kacheln wählen. Drei Formen, drei Bilder, sechs Akzentfarben, Kontrast und Bewegung ergeben mit den drei Anordnungen 432 Kombinationen. |
-| Einen Fehler provozieren | In Updates „Startfehler simulieren“ einschalten, ein Update vorbereiten und den Neustart testen. Bleibt die vorherige Version aktiv? |
-| Privatsphäre testen | Unter App-Rechte einmalig Zugriff geben, erneut nachfragen lassen und eine Freigabe widerrufen. Nur Beispieldaten. |
-| Linux-Varianten vergleichen | Im [Linux-Labor](https://alexanderr1991.github.io/PROMETHEUS/de/vera-os/) Plasma, GNOME und Sway gegeneinander ausprobieren. Die Zuordnung arbeitet mit Beispielprofilen. |
-| An echtem Linux arbeiten | [In einer leeren VM bauen und booten](boot/README.md). Die Textkonsole nutzt GRUB, einen Ubuntu-Kernel und BusyBox. [BIOS- und UEFI-Protokoll](https://github.com/AlexanderR1991/PROMETHEUS/actions/runs/52732585424/job/163205577381). |
-
-Der Desktop ist ein Browserprototyp. Er installiert keine Software und verändert keine Systemrechte. Die Linux-Konsole ist ein separater Startversuch. Ein grafisches Linux-Image für reale Rechner steht noch aus.
-
-Klicke ins Zentrum oder drücke **Strg+K** für die App-Suche. Ziehe Fenster an der Titelleiste. **Esc** oder ein Klick auf **Singularity** bringt dich mit offenen Fenstern zurück in den Orbit. Auf großen Bildschirmen wechselst du mit Alt+1 bis Alt+3 die Arbeitsfläche. Jede App hat ein Fenster. Öffnest du sie in einem anderen Bereich, zieht sie mit. Auf kleinen Bildschirmen steht eine App im Vordergrund. Probiere im simulierten Terminal `help`, `36` und `37`.
-
-Die fünf Einstellungen und die Notiz speichert der Browser lokal, sofern der Speicher verfügbar ist. Die beiden Simulationen merken sich ihren Stand im Tab. Nur die fünf Einstellungen kommen in den Link oder JSON-Export. Ein geteilter Entwurf bleibt in der Vorschau, bis du ihn in der Werkstatt übernimmst. Ältere Profil-Links funktionieren weiter. Ein Vorschlag wird öffentlich, wenn du ihn bei GitHub absendest. Verwende Beispieldaten und keine vertraulichen Notizen.
+Notizen bleiben im lokalen Browserspeicher, sofern verfügbar. Die manuellen Simulationen nutzen Sitzungsspeicher. Automatische Prüfläufe beginnen unabhängig davon. Die GitHub-Entwürfe enthalten nur öffentliche Aufgaben und gegebenenfalls die Modellschritte. Erst wenn du den Entwurf auf GitHub abschickst, wird er veröffentlicht.
 
 ## English
 
-**How would you use a computer if you had never seen a desktop?** Singularity arranges seven tools around a dark centre. Click the centre or press **Ctrl+K** to search. **Esc** returns you to the orbit with your windows intact. On smaller screens the tools appear below the drawing.
+**How can we build a Linux system people can understand, test and repair?** The [blueprint](https://alexanderr1991.github.io/PROMETHEUS/en/vera-os/) separates three things.
 
-Drag or use the arrow keys to turn the view. Scroll or press **+** and **−** to zoom. Switch between a stylised horizon, a family of knotted curves and a sphere of 1,200 points. Pause the animation at any time. Compare `36` and `37` in the Terminal to see why the sphere uses a step of 37.
+- The [Linux console](boot/README.md) boots in an empty x86-64 VM under BIOS and UEFI. It runs in RAM. We ship no installer.
+- [Singularity](https://alexanderr1991.github.io/PROMETHEUS/?lang=en) is a browser prototype. Try a failed update and a one-time grant. Use the [lab](https://alexanderr1991.github.io/PROMETHEUS/?lang=en#lab) to repeat the checks in isolation. These models cannot change your computer or the VM.
+- [Proposal 0001](docs/0001-wayland.md) asks how to test a graphical session without root privileges and preserve a working console if graphics fail. This remains open.
 
-Choose a layout, open Notes and the Terminal, then swap layouts without losing your work. Share a profile and describe a task that got easier or harder. You can also try a failed update or revoke a mock permission without touching your system. Profile links include five display preferences only. Notes stay in browser storage. Shared designs are previews until you choose **Keep design** in Studio.
+Click the centre or use **Ctrl+K** to search. **Esc** returns to the orbit. On larger screens **Alt+1** to **Alt+3** recall the last tool per workspace. A local note stays in your browser. The manual simulations use session storage. [Contribute](CONTRIBUTING.md#english) with steps another person can repeat, a trade-off and a way to undo the change. Drafts on GitHub use public tasks and model outcomes only. Check the draft before posting.
 
-The [Linux lab](https://alexanderr1991.github.io/PROMETHEUS/en/vera-os/) continues the previous experiments from [Vera](https://alexanderr1991.github.io/Vera/en/). The [boot project](boot/README.md) runs a separate Linux text console under QEMU. The browser desktop has no access to the VM. We do not distribute an installer or desktop ISO.
+## Project map
+
+| Path | Purpose |
+| --- | --- |
+| [boot/](boot/) | Linux console, build script and QEMU checks |
+| [public/](public/) | Orbit, tools, [simulation rules](public/experiments.js) and [repeatable trials](public/trials.js) |
+| [src/](src/) | Bilingual Astro handbook and stable URLs from Vera |
+| [docs/](docs/) | Proposals and their test criteria |
+| [tests/](tests/) and [scripts/](scripts/) | Model tests, negative cases and browser checks |
+| [archive/vera/](archive/vera/) | Earlier experiments kept as source and excluded from the site |
 
 ## Local development
 

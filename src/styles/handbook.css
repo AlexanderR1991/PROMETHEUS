@@ -31,8 +31,8 @@ nav,footer {
 }
 nav {border-bottom:1px solid var(--rule)}
 nav a,footer>a {display:inline-flex;align-items:center;min-height:44px;text-decoration:none;gap:.45em}
-.brand {margin-right:auto;font:clamp(1.45rem,2.4vw,2.5rem)/1 var(--serif);letter-spacing:-.04em}
-.brand img {width:1.48em;height:1.48em}
+.brand {margin-right:auto;gap:.31em;font:clamp(1.45rem,2.4vw,2.5rem)/1 var(--serif);letter-spacing:-.04em}
+.brand img {width:1.03em;height:1.03em}
 [data-language] {font:.83rem var(--mono);letter-spacing:.08em}
 footer {justify-content:space-between;border-top:1px solid var(--rule);color:var(--muted)}
 

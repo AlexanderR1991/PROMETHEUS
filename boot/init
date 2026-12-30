@@ -1,0 +1,28 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Derived from Alexander Radke's Vera OS boot proof (5b830cd).
+# PID 1 inside the diskless test VM, never run this file on a host.
+[ "$$" = 1 ] || exit 1
+export PATH=/bin
+bb=/bin/busybox
+$bb mount -t devtmpfs devtmpfs /dev || exit 1
+exec </dev/console >/dev/console 2>&1
+$bb mount -t proc proc /proc || exit 1
+$bb mount -t sysfs sysfs /sys || exit 1
+firmware=bios
+[ ! -d /sys/firmware/efi ] || firmware=uefi
+kernel=$($bb uname -r)
+$bb hostname prometheus
+. /etc/console.sh
+show_profile() { $bb cat /etc/prometheus.toml; }
+show_system() { $bb uname -a; $bb head -n 3 /proc/meminfo; }
+session() {
+  console && $bb poweroff -f
+}
+if [ -c /dev/ttyS0 ]; then
+  session </dev/ttyS0 >/dev/ttyS0 2>&1 &
+fi
+while :; do
+  session </dev/tty1 >/dev/tty1 2>&1
+  $bb sleep 1
+done

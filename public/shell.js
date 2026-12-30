@@ -57,6 +57,11 @@ function put(key,value){try{localStorage.setItem('prometheus.'+key,value);return
 const ids=Object.keys(names);
 const spaces=[], nodes=new Map(), shortcuts=new Map(), pages=new Map();
 const workspaceTools=['','',''];
+const stack=el('img','stack');
+stack.src='stack.svg';
+stack.alt=t('QEMU startet Linux. Wayland ist als grafische Schicht vorgeschlagen.',
+  'QEMU boots Linux. Wayland is a proposed graphical layer.');
+stage.append(stack);
 let workspace=0, current='', paused=get('paused')==='yes';
 const route=id=>root+(lang==='en'?'?lang=en':'')+'#'+id;
 document.documentElement.lang=lang;
@@ -135,6 +140,7 @@ function refreshField(){
   const moving=!paused&&!prefers.matches;
   play.setAttribute('aria-label',moving?t('Anhalten','Pause'):t('Abspielen','Play'));
   play.disabled=prefers.matches;
+  play.dataset.moving=String(moving);
   play.title=prefers.matches?t('Bewegung im System deaktiviert','Motion disabled by system'):play.getAttribute('aria-label');
   play.innerHTML=icon(moving?'pause':'play');
   graph?.set(moving&&!current);
@@ -168,13 +174,16 @@ function openApp(id,navigate=true){
   spaces.forEach((s,j)=>{
     s.setAttribute('aria-pressed',String(j===workspace));
     const app=workspaceTools[j];
+    s.classList.toggle('occupied',!!app);
     s.title=t('Arbeitsfläche ','Workspace ')+(j+1)+' · '+(names[app]||'Orbit');
     s.setAttribute('aria-label',s.title);
   });
   document.body.dataset.mode=id?'work':'orbit';
+  document.body.dataset.tool=id;
+  stack.hidden=id!=='studio';
   document.title=(id?names[id]+' · ':'')+'Singularity · PROMETHEUS';
-  if(navigate&&location.hash!==(id?'#'+id:'')){
-    history.pushState(null,'',location.pathname+location.search+(id?'#'+id:''));
+  if(navigate&&(location.hash!==(id?'#'+id:'')||history.state?.workspace!==workspace)){
+    history.pushState({workspace},'',location.pathname+location.search+(id?'#'+id:''));
   }
   if(id&&!pages.has(id)){
     const article=el('article','view win-'+id);
@@ -193,16 +202,19 @@ function openApp(id,navigate=true){
   }
   if(id){
     const focus=id==='terminal'?$('input',pages.get(id)):pages.get(id);
-    focus.focus({preventScroll:true});
+    focus.focus({preventScroll:id!=='terminal'});
   }else if(previous)nodes.get(previous).focus({preventScroll:true});
-  if(previous!==id)hint();
+  if(previous!==id&&!nodes.get(previous)?.matches(':focus-visible'))hint();
   refreshField();
 }
 function readLink(){
   const hash=location.hash.slice(1);
+  const restored=history.state?.workspace;
+  if([0,1,2].includes(restored))workspace=restored;
+  else history.replaceState({workspace},'');
   // Only known tool IDs are routes. Retired profile links cannot override the horizon.
   if(hash.startsWith('profile=')){
-    history.replaceState(null,'',location.pathname+location.search);
+    history.replaceState({workspace},'',location.pathname+location.search);
     toast(t('Die frühere Designauswahl ist entfallen.','The appearance picker has been retired.'));
   }
   openApp(ids.includes(hash)?hash:'',false);
@@ -429,6 +441,7 @@ graph=Singularity.mount({base:$('#horizon'),live:$('#dust'),measure:(angle,zoom)
   readout.textContent=angle+'°  /  '+Math.round(100*zoom)+'%';
 }});
 hint();
+window.addEventListener('popstate',readLink);
 window.addEventListener('hashchange',readLink);
 readLink();
 })();

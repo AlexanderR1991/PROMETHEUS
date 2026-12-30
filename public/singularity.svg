@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <g stroke="#f7f3e9" stroke-width="2" fill="none">
-    <circle cx="24" cy="24" r="18.5" fill="#060709"/>
-    <path d="M1 24h19m8 0h19"/>
-  </g>
-  <circle cx="24" cy="24" r="2.25" fill="#eea36c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-520 -520 1040 1040" fill="#f7f5ee">
+  <circle r="372" fill="#060709"/>
+  <path id="arc" d="M-354 150A390 390 0 0 1 314-214L504-270L312-186C127-380-218-288-331 48Q-350 107-354 150Z"/>
+  <use href="#arc" transform="rotate(180)"/>
+  <circle r="38" fill="#ff681e"/>
 </svg>

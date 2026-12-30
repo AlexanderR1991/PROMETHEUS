@@ -24,7 +24,7 @@ function mount({base,live,measure}) {
   if(!ctx||!light) return null;
   let {tilt,rotation,scale}=start;
   let width,height,unit,cx,cy,dpr,outer;
-  let frame=0, last=0,time=0,active=true, drag=null, highlighted=null, colour='#ffac70',queued=0;
+  let frame=0, last=0,time=0,active=true, drag=null, highlighted=null, colour='#ff813e',queued=0;
   let painted='';
   const moving=[];
   const compact=matchMedia('(max-width: 700px), (max-aspect-ratio: 4/5)');

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 560" fill="none" stroke="#deded9" stroke-width="1.15" stroke-linejoin="round">
+  <title>QEMU · Linux · Wayland?</title>
+  <defs>
+    <path id="board" d="M24 0 202-92Q210-96 218-92L396 0Q404 4 396 8L218 100Q210 104 202 100L24 8Q16 4 24 0Z"/>
+    <path id="ticks" d="M0 0v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9m6-6v9"/>
+    <path id="hole" d="M-5 0a5 2.5 0 1 1 10 0 5 2.5 0 1 1-10 0"/>
+    <g id="holes"><use href="#hole" x="48" y="4"/><use href="#hole" x="372" y="4"/>
+      <use href="#hole" x="210" y="-80"/><use href="#hole" x="210" y="88"/></g>
+    <pattern id="grid" width="12" height="6" patternUnits="userSpaceOnUse"><circle cx="6" cy="3" r=".7" stroke="none" fill="#bebeba"/></pattern>
+    <pattern id="ribs" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6" stroke="#838688"/></pattern>
+    <g id="legs" stroke="#bdbfbe" stroke-dasharray="2 5"><path d="M48 4v107M372 4v107M210 88v107M210-80v107"/></g>
+  </defs>
+  <path d="M210 8v540M0 274h429" stroke="#46484c" stroke-dasharray="1 6"/>
+  <g transform="translate(0 400)">
+    <use href="#board" y="18" fill="#161819"/>
+    <path d="M20 5V24L210 121 400 24V5" fill="#101214"/>
+    <path d="M222 95V116L389 29V11" stroke="none" fill="url(#ribs)"/>
+    <use href="#board" fill="#15171a"/>
+    <use href="#board" fill="url(#grid)" opacity=".55"/>
+    <use href="#holes"/>
+    <path d="M48 29v8l28 15v-8ZM86 48v8l18 10v-8Z" fill="#050607"/>
+    <circle cx="189" cy="100" r="3" stroke="none" fill="#ff712b"/>
+  </g>
+  <use href="#legs" y="278"/>
+  <g transform="translate(0 270)">
+    <use href="#board" y="7" fill="#08090a"/><use href="#board" fill="#121315"/>
+    <use href="#holes"/>
+    <g stroke="#909293">
+      <path d="M87 7l45 23h41m-74-29 44 22h23M89-4l15-8 22 11h34M185 61l32 17 42-22 8-20 54-28m-91 46 20-10v-9l66-33M214 65l25-13v-10l63-33M230-69l58 30h30l24 12M134-37l32 16h33l58-30"/>
+      <use href="#ticks" x="157" y="21"/><use href="#ticks" x="224" y="-34"/>
+    </g>
+    <g fill="#07080a"><path d="M143-1l67-34 67 34v9l-67 34-67-34Z"/><path d="M143-1 210-35 277-1 210 33Z" fill="#202327"/></g>
+    <path d="m187-2 17 1-2 9m9-3 17-9" stroke-width="3" stroke="#f8f6f1"/>
+    <path d="m118-26 12 6-12 6-12-6Z" fill="#ff712b" stroke="none"/>
+  </g>
+  <use href="#legs" y="141"/>
+  <g transform="translate(0 139)" stroke="#ff803d">
+    <use href="#board" stroke-dasharray="6 4" fill="#ff7825" fill-opacity=".035"/>
+    <path d="m89 4 121-63 121 63-121 62ZM109 14 230-49M141 31l121-63M235-5l46 24" opacity=".85"/>
+    <path d="m110 4 15-8m3-2 5-2" stroke-width="3"/>
+  </g>
+  <g stroke="#949699" stroke-width="1"><path d="M355 125h78m-78 133h78m-78 132h78"/>
+    <g stroke="none" fill="#e1e2de"><circle cx="355" cy="125" r="2"/><circle cx="355" cy="258" r="2"/><circle cx="355" cy="390" r="2"/></g>
+  </g>
+  <g fill="#efeee8" stroke="none" font-family="monospace" font-size="15" letter-spacing="1.1">
+    <text x="447" y="130" fill="#ff803d">WAYLAND ?</text><text x="447" y="263">LINUX</text><text x="447" y="395">QEMU</text>
+  </g>
+</svg>

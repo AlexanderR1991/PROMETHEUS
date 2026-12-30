@@ -1,4 +1,4 @@
-/* PROMETHEUS • browser-only desktop. No shell or native permission calls. */
+/* Singularity • browser-only desktop. No shell or native permission calls. */
 (() => {
 'use strict';
 const $ = (s, scope=document) => scope.querySelector(s);
@@ -11,8 +11,8 @@ const el = (tag, cls, value) => {
 const params = new URLSearchParams(location.search);
 const lang = params.get('lang')==='en'?'en':'de';
 const t = (de,en) => lang==='en'?en:de;
-const root='https://alexanderr1991.github.io/PROMETHEUS/';
-const repo='https://github.com/AlexanderR1991/PROMETHEUS';
+const root='https://alexanderr1991.github.io/Singularity/';
+const repo='https://github.com/AlexanderR1991/Singularity';
 const handbook='./'+lang+'/vera-os/';
 const bar=$('#bar'), stage=$('#stage'), dock=$('#dock'), palette=$('#palette');
 const names={studio:t('Werkstatt','Studio'), notes:t('Notizen','Notes'), terminal:'Terminal',
@@ -52,8 +52,8 @@ function toast(message){
   const toast=$('#toast');toast.textContent=message;toast.classList.add('show');
   clearTimeout(timeout);timeout=setTimeout(()=>toast.classList.remove('show'),3500);
 }
-function get(key){try{return localStorage.getItem('prometheus.'+key)}catch{return null}}
-function put(key,value){try{localStorage.setItem('prometheus.'+key,value);return true}catch{return false}}
+function get(key){try{return localStorage.getItem('singularity.'+key)}catch{return null}}
+function put(key,value){try{localStorage.setItem('singularity.'+key,value);return true}catch{return false}}
 const ids=Object.keys(names);
 const spaces=[], nodes=new Map(), shortcuts=new Map(), pages=new Map();
 const workspaceTools=['','',''];
@@ -82,7 +82,7 @@ const changeLang=button(t('English','Deutsch'),()=>{
 changeLang.lastChild.textContent=lang.toUpperCase();
 const search=button(t('Apps suchen','Find apps')+' · Ctrl K',launch,'search','search',false);
 
-const project=link('PROMETHEUS',repo);project.className='edition';
+const project=link('GitHub',repo);project.className='edition';
 search.append(el('kbd','',t('Strg K','Ctrl K')));
 const back=button('Orbit',()=>home(),'back','home');
 const vera=$('.vera-project',bar);
@@ -185,7 +185,7 @@ function openApp(id,navigate=true){
   document.body.dataset.mode=id?'work':'orbit';
   document.body.dataset.tool=id;
   stack.hidden=id!=='studio';
-  document.title=(id?names[id]+' · ':'')+'Singularity · PROMETHEUS';
+  document.title=(id?names[id]+' · ':'')+'Singularity';
   if(navigate&&(location.hash!==(id?'#'+id:'')||history.state?.workspace!==workspace)){
     history.pushState({workspace},'',location.pathname+location.search+(id?'#'+id:''));
   }
@@ -305,7 +305,7 @@ const topics={
 // Issue drafts contain only published tasks and deterministic model results.
 function report(id,result){
   const task=topics[id];
-  const title=task?names[id]+' · '+task.question:t('Vorschlag für PROMETHEUS','Proposal for PROMETHEUS');
+  const title=task?names[id]+' · '+task.question:t('Vorschlag für Singularity','Proposal for Singularity');
   const body=task?[route(id),'',task.steps,'',t('Erwartung','Expected'),task.goal]:[route('studio')];
   if(result){
     body.push('',t('Prüflauf im Browsermodell','Browser model run'));
@@ -389,7 +389,7 @@ function lab(box){
 }
 function terminal(box){
   intro(box,t('Konsole im Browser','Browser console'),t('Hier laufen nur die unten genannten Befehle. Mit 36 und 37 vergleichst du zwei Wege durch 1.200 Punkte.', 'Only the commands below work here. Compare paths through 1,200 points with 36 and 37.'));
-  const out=el('pre','',t('PROMETHEUS · Simulation im Browser\n','PROMETHEUS · Browser simulation\n'));
+  const out=el('pre','',t('Singularity · Simulation im Browser\n','Singularity · Browser simulation\n'));
   const commands='help · apps · open notes · test updates · test access · 36 · 37 · clear';
   out.textContent+=commands+'\n';
   const form=el('form','row');const input=el('input');input.autocomplete='off';input.spellcheck=false;input.maxLength=80;
@@ -409,7 +409,7 @@ function terminal(box){
     else if(cmd==='36'||cmd==='37'){
       const step=Number(cmd);let p=600,count=0;
       do {p=(p+step)%1200;count++}while(p!==600);
-      result='PROMETHEUS_ORBIT step='+step+' reached='+count+' cycles='+(1200/count);
+      result='SINGULARITY_ORBIT step='+step+' reached='+count+' cycles='+(1200/count);
     }else result=t('Unbekannter Befehl. Versuche help.','Unknown command. Try help.');
     out.textContent=(out.textContent+'❯ '+cmd+'\n'+result+'\n').slice(-12000);
     out.scrollTop=out.scrollHeight;
@@ -438,7 +438,7 @@ function renderApp(id,box){
     const panel=el('div','simulation');
     box.append(panel,line(t('Im Labor gegenprüfen','Cross-check in the lab'),()=>openApp('lab'),'lab'),
       line(t('Eine Beobachtung einbringen','Contribute a finding'),()=>openApp('share'),'share'));
-    PrometheusLab.mount(panel,{lang,lab:id});
+    SingularityLab.mount(panel,{lang,lab:id});
   }else ({studio,terminal,share,lab,notes})[id](box);
 }
 graph=Singularity.mount({base:$('#horizon'),live:$('#dust'),measure:(angle,zoom)=>{

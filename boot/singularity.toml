@@ -1,6 +1,6 @@
 schema = 1
 mode = "ram"
-host = "prometheus"
+host = "singularity"
 desktop = "console"
 workspace = "none"
 assistant = "off"

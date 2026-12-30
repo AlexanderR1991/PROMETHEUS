@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 require('../public/experiments.js');
 require('../public/trials.js');
-const engine = globalThis.PrometheusLab;
+const engine = globalThis.SingularityLab;
 const { run } = globalThis.Trials;
 
 test('both trials report bilingual observations and repeat without sharing state', () => {

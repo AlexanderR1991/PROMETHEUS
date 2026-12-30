@@ -1,6 +1,6 @@
-# PROMETHEUS · Live 0.2
+# Singularity · Live 0.2
 
-Ein erstes Stück Linux zum Selberbauen. In einer leeren x86-64-VM lädt GRUB einen Ubuntu-Kernel, ein kleines RAM-Dateisystem und die PROMETHEUS-Konsole. Die Änderungen im RAM gehen beim Ausschalten verloren. Das Profil in `prometheus.toml` beschreibt den Versuch. Die Oberfläche Singularity läuft separat im Browser.
+Ein erstes Stück Linux zum Selberbauen. In einer leeren x86-64-VM lädt GRUB einen Ubuntu-Kernel, ein kleines RAM-Dateisystem und die Singularity-Konsole. Die Änderungen im RAM gehen beim Ausschalten verloren. Das Profil in `singularity.toml` beschreibt den Versuch. Die Oberfläche Singularity läuft separat im Browser.
 
 A small Linux console for a disposable x86-64 VM. GRUB loads an Ubuntu kernel and a BusyBox initramfs. The guest uses no hard drive or network. A shutdown discards its changes. There is no installer, graphical session, Secure Boot support claim or hardware release. Run the image only in an empty VM, never on a physical device.
 
@@ -38,7 +38,7 @@ The build downloads the current virtual kernel and static BusyBox using APT. See
 Für eine interaktive Sitzung nach dem Bau · For an interactive session after the build
 
 ```sh
-qemu-system-x86_64 -machine q35,accel=tcg -cpu max -m 768 -nic none -boot order=d -cdrom boot/out/PROMETHEUS-live.iso -monitor none -display none -serial stdio -no-reboot
+qemu-system-x86_64 -machine q35,accel=tcg -cpu max -m 768 -nic none -boot order=d -cdrom boot/out/Singularity-live.iso -monitor none -display none -serial stdio -no-reboot
 ```
 
 ## Herkunft und Nachweis · Provenance and evidence

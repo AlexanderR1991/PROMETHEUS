@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 require('../public/experiments.js');
-const { restore, update, access, mount } = globalThis.PrometheusLab;
+const { restore, update, access, mount } = globalThis.SingularityLab;
 
 test('staging and restarting are separate, reversible steps', () => {
   const s = restore('updates');

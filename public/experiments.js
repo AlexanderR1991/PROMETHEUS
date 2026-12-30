@@ -1,4 +1,4 @@
-/* PROMETHEUS · isolated demonstrations. No system or browser permission APIs. */
+/* Singularity · isolated demonstrations. No system or browser permission APIs. */
 (() => {
   'use strict';
   const apps = [['Galerie', 'Gallery'], ['Karten', 'Maps'], ['Notizen', 'Notes']];
@@ -90,7 +90,7 @@
   const memory = new Map();
   function mount(root, { lang = 'de', lab, onChange = () => {} }) {
     if (lab !== 'updates' && lab !== 'access') throw new Error('Unknown experiment');
-    const storageKey = 'prometheus.lab.v1.' + lab;
+    const storageKey = 'singularity.lab.v1.' + lab;
     let saved = memory.get(storageKey);
     if (!saved) {
       try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch {}
@@ -246,6 +246,6 @@
     render();
     return () => panel.remove();
   }
-  globalThis.PrometheusLab = Object.freeze({ mount, restore, update, access });
+  globalThis.SingularityLab = Object.freeze({ mount, restore, update, access });
   if (typeof module !== 'undefined' && module.exports) module.exports = { restore, update, access, mount };
 })();

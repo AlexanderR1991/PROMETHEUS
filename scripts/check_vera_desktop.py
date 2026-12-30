@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 from pathlib import Path
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
-PREFIX = "/PROMETHEUS/"
+PREFIX = "/Singularity/"
 HARNESS = r"""<!doctype html><meta charset="utf-8">
 <body data-result="pending">
 <iframe data-shell="de" width="1366" height="768" src="index.html"></iframe>
@@ -55,6 +55,9 @@ window.onload=async()=>{
         }
         for(const app of apps)reachable('.node[data-launch="'+app+'"]');
         reachable(".vera-project");
+        check(doc.title==="Singularity","single product title");
+        check(one(".edition").href==="https://github.com/AlexanderR1991/Singularity","repository link");
+        check(one("meta[property='og:image']").content==="https://alexanderr1991.github.io/Singularity/singularity.jpg","preview URL");
         reachable("#core");
         click("#core");
         const palette=one("#palette");
@@ -95,7 +98,7 @@ window.onload=async()=>{
         click("[data-control=open]");
         check(one("[data-control=grant]"),"one-time grant expires");
         click("[data-control=grant]");
-        const getAccess=()=>w.sessionStorage.getItem("prometheus.lab.v1.access");
+        const getAccess=()=>w.sessionStorage.getItem("singularity.lab.v1.access");
         const before=getAccess();
         click("[data-app=lab]");
         for(const [key,n] of [["access",9],["updates",4]]){
@@ -123,7 +126,7 @@ window.onload=async()=>{
         click("[data-app=share]");
         check(all(".win-share details").length===3 && !one("[data-share-url]"),"contributor tasks");
         click(".win-share summary");
-        check(all("[data-issue]").every(a=>a.href.startsWith("https://github.com/AlexanderR1991/PROMETHEUS/issues/new?") &&
+        check(all("[data-issue]").every(a=>a.href.startsWith("https://github.com/AlexanderR1991/Singularity/issues/new?") &&
           !decodeURIComponent(a.href).includes(note.value)),"drafts exclude notes");
         if(+frame.width>700){
           click(".space:nth-child(2)");
@@ -209,7 +212,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("PROMETHEUS desktop OK · one horizon DE 1366px / EN 320px · tasks, trials, isolation, notes, terminal and handbook anchors DE/EN")
+        print("Singularity desktop OK · one horizon DE 1366px / EN 320px · tasks, trials, isolation, notes, terminal and handbook anchors DE/EN")
 
 
 if __name__ == "__main__":

@@ -12,9 +12,9 @@ $bb mount -t sysfs sysfs /sys || exit 1
 firmware=bios
 [ ! -d /sys/firmware/efi ] || firmware=uefi
 kernel=$($bb uname -r)
-$bb hostname prometheus
+$bb hostname singularity
 . /etc/console.sh
-show_profile() { $bb cat /etc/prometheus.toml; }
+show_profile() { $bb cat /etc/singularity.toml; }
 show_system() { $bb uname -a; $bb head -n 3 /proc/meminfo; }
 session() {
   console && $bb poweroff -f

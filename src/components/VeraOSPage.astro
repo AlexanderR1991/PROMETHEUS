@@ -7,8 +7,8 @@ const {lang}=Astro.props;
 const t=(de:string,en:string)=>lang==="de"?de:en;
 const title=t("Was muss ein gutes Linux können?", "What should a good Linux system do?");
 const description=t(
-  "Wie PROMETHEUS startet, was wir mit Singularity im Browser prüfen und wie du einen fehlgeschlagenen Neustart nachstellst.",
-  "How PROMETHEUS boots, what we test with Singularity in the browser and how to reproduce a failed restart."
+  "Wie Singularity startet, was wir im Browser prüfen und wie du einen fehlgeschlagenen Neustart nachstellst.",
+  "How Singularity boots, what we test in the browser and how to reproduce a failed restart."
 );
 const sha=process.env.GITHUB_SHA ?? "";
 const source=repository+"/blob/"+(/^[a-f0-9]{40}$/.test(sha)?sha:"main")+"/";
@@ -19,7 +19,7 @@ const app=(id:string)=>playground(lang)+"#"+id;
   <!-- Older Vera bookmarks now lead directly to the corresponding part of the blueprint. -->
   <article data-handbook>
     <header id="einheit">
-      <p class="label" id="universum">PROMETHEUS &nbsp; / &nbsp; {t("Bauplan", "Blueprint")}</p>
+      <p class="label" id="universum">Singularity &nbsp; / &nbsp; {t("Bauplan", "Blueprint")}</p>
       <h1 id="vollkommen">{title}</h1>
       <p class="intro">{t(
         "Du entscheidest, wann dein Rechner neu startet und welche Daten eine App sehen darf. Scheitert ein Update, sollst du mit dem letzten funktionierenden System weiterarbeiten können.",

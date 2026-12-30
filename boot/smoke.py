@@ -11,7 +11,7 @@ import tempfile
 import time
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent / "out").resolve()
-image = out / "PROMETHEUS-live.iso"
+image = out / "Singularity-live.iso"
 release = (out / "kernel.txt").read_text().strip()
 subprocess.run(["sha256sum", "--check", "SHA256SUMS"], cwd=out, check=True)
 
@@ -42,12 +42,12 @@ def boot(mode):
                         log.extend(part)
                 print(mode, marker, flush=True)
             try:
-                expect(f"PROMETHEUS_READY {mode} {release}", 140)
-                for key, marker in [("36","PROMETHEUS_ORBIT step=36 reached=100 cycles=12"),
-                                    ("37","PROMETHEUS_ORBIT step=37 reached=1200 cycles=1"),
+                expect(f"SINGULARITY_READY {mode} {release}", 140)
+                for key, marker in [("36","SINGULARITY_ORBIT step=36 reached=100 cycles=12"),
+                                    ("37","SINGULARITY_ORBIT step=37 reached=1200 cycles=1"),
                                     ("p","auto_reboot = false"),
-                                    ("i",f"Linux prometheus {release}"),
-                                    ("0","PROMETHEUS_HALT")]:
+                                    ("i",f"Linux singularity {release}"),
+                                    ("0","SINGULARITY_HALT")]:
                     vm.stdin.write((key+"\r").encode())
                     expect(marker)
                 if vm.wait(timeout=25) != 0:

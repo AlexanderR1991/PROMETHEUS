@@ -27,7 +27,7 @@ install -m 755 "$(find payload -type f -name busybox -print -quit)" root/bin/bus
 ln -s busybox root/bin/sh
 install -m 755 "$here/init" root/init
 install -m 644 "$here/console.sh" root/etc/console.sh
-install -m 644 "$here/prometheus.toml" root/etc/prometheus.toml
+install -m 644 "$here/singularity.toml" root/etc/singularity.toml
 root/bin/busybox sh -n root/init
 root/bin/busybox sh -n root/etc/console.sh
 for cmd in mount hostname cat poweroff head uname sleep; do
@@ -44,11 +44,11 @@ done
 cat > iso/boot/grub/grub.cfg <<'GRUB'
 set timeout=1
 set default=0
-menuentry "PROMETHEUS | Live 0.2 x86_64 | RAM only" {
+menuentry "Singularity | Live 0.2 x86_64 | RAM only" {
     linux /boot/vmlinuz console=tty0 console=ttyS0,115200n8 quiet rdinit=/init panic=5
     initrd /boot/initrd.gz
 }
 GRUB
-grub-mkrescue -o "$tmp/PROMETHEUS-live.iso" iso
-install -m 644 "$tmp/PROMETHEUS-live.iso" "$out/PROMETHEUS-live.iso"
-(cd "$out" && sha256sum PROMETHEUS-live.iso > SHA256SUMS && cat SHA256SUMS)
+grub-mkrescue -o "$tmp/Singularity-live.iso" iso
+install -m 644 "$tmp/Singularity-live.iso" "$out/Singularity-live.iso"
+(cd "$out" && sha256sum Singularity-live.iso > SHA256SUMS && cat SHA256SUMS)

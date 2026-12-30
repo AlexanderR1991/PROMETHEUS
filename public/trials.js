@@ -61,7 +61,7 @@
     }
     return [expected, views[s.view], true];
   }
-  function run(id, engine = globalThis.PrometheusLab) {
+  function run(id, engine = globalThis.SingularityLab) {
     if (id !== 'access' && id !== 'updates') throw new RangeError('Unknown trial');
     const [script, method, check] = id === 'updates'
       ? [updates, 'update', checkUpdate] : [access, 'access', checkAccess];

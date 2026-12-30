@@ -1,7 +1,7 @@
 # 0001 · Wayland in QEMU
 
 **Offener Vorschlag · Open proposal**
-[Deutsch](#deutsch) · [English](#english) · [Boot](../boot/README.md) · [Tests](../boot/smoke.py) · [Diskussion / Discussion](https://github.com/AlexanderR1991/PROMETHEUS/issues?q=0001+Wayland)
+[Deutsch](#deutsch) · [English](#english) · [Boot](../boot/README.md) · [Tests](../boot/smoke.py) · [Diskussion / Discussion](https://github.com/AlexanderR1991/Singularity/issues?q=0001+Wayland)
 
 ## Deutsch
 

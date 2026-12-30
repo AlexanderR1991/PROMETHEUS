@@ -1,6 +1,6 @@
 # Herkunft und Lizenzen · Provenance and licences
 
-PROMETHEUS builds on the work of AlexanderR1991, Alexander Radke and the respective contributors to **Grundtext des Wirklichen / Vera**. [Original author information](https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/AUTHORS.md) · [Original licence scope](https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/LICENSING.md).
+Singularity builds on the work of AlexanderR1991, Alexander Radke and the respective contributors to **Grundtext des Wirklichen / Vera**. [Original author information](https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/AUTHORS.md) · [Original licence scope](https://github.com/AlexanderR1991/Vera/blob/60513cea30f5ea051d7be9f224db001f083b2c47/LICENSING.md).
 
 - [Vera revision 60513ce](https://github.com/AlexanderR1991/Vera/tree/60513cea30f5ea051d7be9f224db001f083b2c47) supplied the bilingual desktop and models, presentation, image generators, tests and original written explanations. This edition separates them from Vera, adapts the layout, names, routes, attribution, checks and deep links, and adds a new browser playground. The earlier desktop studies now live in `archive/vera/`. The former `vera-os` paths and model identifiers remain for compatibility.
 - [Vera revision 5b830cd](https://github.com/AlexanderR1991/Vera/tree/5b830cd60df5d7911aa6afbbf8d7ff918889aa2f/vera-os) supplied the Linux boot proof. See [the port notes](boot/README.md) for changes.

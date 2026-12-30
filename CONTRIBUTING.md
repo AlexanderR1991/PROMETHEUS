@@ -1,6 +1,6 @@
 # Mitbauen · Contribute
 
-[Deutsch](#deutsch) · [English](#english) · [Issues](https://github.com/AlexanderR1991/PROMETHEUS/issues) · [Pull requests](https://github.com/AlexanderR1991/PROMETHEUS/pulls)
+[Deutsch](#deutsch) · [English](#english) · [Issues](https://github.com/AlexanderR1991/Singularity/issues) · [Pull requests](https://github.com/AlexanderR1991/Singularity/pulls)
 
 ## Deutsch
 
@@ -8,10 +8,10 @@
 
 ### Zwei Versuche für den Einstieg
 
-- **[App-Rechte](https://alexanderr1991.github.io/PROMETHEUS/#access)**. Wähle **Von vorn**. Teste den Zugriff der Galerie auf Fotos und wähle **Einmal**. Beim zweiten Zugriff muss die Frage erneut erscheinen. Wähle **Ablehnen**. Sind die Beispielnamen jetzt verschwunden?
-- **[Updates](https://alexanderr1991.github.io/PROMETHEUS/#updates)**. Wähle **Von vorn**, aktiviere **Startfehler simulieren** und wähle **Update auf B**, dann **Neustart testen**. A muss aktiv bleiben. Wiederhole das Update ohne Fehler. Jetzt sollte B laufen und **Zurück zu A** den alten Stand wiederherstellen.
+- **[App-Rechte](https://alexanderr1991.github.io/Singularity/#access)**. Wähle **Von vorn**. Teste den Zugriff der Galerie auf Fotos und wähle **Einmal**. Beim zweiten Zugriff muss die Frage erneut erscheinen. Wähle **Ablehnen**. Sind die Beispielnamen jetzt verschwunden?
+- **[Updates](https://alexanderr1991.github.io/Singularity/#updates)**. Wähle **Von vorn**, aktiviere **Startfehler simulieren** und wähle **Update auf B**, dann **Neustart testen**. A muss aktiv bleiben. Wiederhole das Update ohne Fehler. Jetzt sollte B laufen und **Zurück zu A** den alten Stand wiederherstellen.
 
-Was war unklar? Wiederhole den Versuch zum Beispiel nur mit der Tastatur. **Von vorn** setzt den jeweiligen Versuch zurück. Ergänze einen vorhandenen Bericht oder öffne über [Mitbauen](https://alexanderr1991.github.io/PROMETHEUS/#share) einen Entwurf. Prüfe ihn vor dem öffentlichen Absenden auf persönliche Daten.
+Was war unklar? Wiederhole den Versuch zum Beispiel nur mit der Tastatur. **Von vorn** setzt den jeweiligen Versuch zurück. Ergänze einen vorhandenen Bericht oder öffne über [Mitbauen](https://alexanderr1991.github.io/Singularity/#share) einen Entwurf. Prüfe ihn vor dem öffentlichen Absenden auf persönliche Daten.
 
 ### Wie aus einem Vorschlag eine Änderung wird
 
@@ -26,10 +26,10 @@ Was war unklar? Wiederhole den Versuch zum Beispiel nur mit der Tastatur. **Von 
 
 ### Two tests to try
 
-- **[Permissions](https://alexanderr1991.github.io/PROMETHEUS/?lang=en#access)**. Choose **Reset lab**. Test Gallery access to Photos and choose **Once**. The second request should ask again. Choose **Deny**. Have the sample filenames disappeared?
-- **[Updates](https://alexanderr1991.github.io/PROMETHEUS/?lang=en#updates)**. Choose **Reset lab**, enable **Simulate startup failure**, then select **Update slot B** and **Test restart**. A should stay active. Retry without the fault. B should become active and **Roll back to A** should restore the previous version.
+- **[Permissions](https://alexanderr1991.github.io/Singularity/?lang=en#access)**. Choose **Reset lab**. Test Gallery access to Photos and choose **Once**. The second request should ask again. Choose **Deny**. Have the sample filenames disappeared?
+- **[Updates](https://alexanderr1991.github.io/Singularity/?lang=en#updates)**. Choose **Reset lab**, enable **Simulate startup failure**, then select **Update slot B** and **Test restart**. A should stay active. Retry without the fault. B should become active and **Roll back to A** should restore the previous version.
 
-What was unclear? Try again with just a keyboard. **Reset lab** clears that experiment. Add your findings to an existing issue or open a draft through [Contribute](https://alexanderr1991.github.io/PROMETHEUS/?lang=en#share). Remove personal details before posting publicly.
+What was unclear? Try again with just a keyboard. **Reset lab** clears that experiment. Add your findings to an existing issue or open a draft through [Contribute](https://alexanderr1991.github.io/Singularity/?lang=en#share). Remove personal details before posting publicly.
 
 ### How proposals become changes
 

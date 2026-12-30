@@ -34,6 +34,32 @@ window.onload=async()=>{
       const id=frame.dataset.link, de=doc.documentElement.lang==="de";
       if(frame.dataset.shell){
         check(doc.documentElement.lang===frame.dataset.shell, "desktop language");
+        const mode=()=>doc.body.dataset.mode;
+        const apps=["studio","notes","terminal","updates","access","lab","share"];
+        const launch=app=>click('.node[data-launch="'+app+'"]');
+        check(mode()==="orbit" && !one(".window"),"start on the orbit without open windows");
+        const sky=one("canvas#horizon");
+        check(sky && sky.width && sky.height && sky.clientWidth && sky.clientHeight,"visible horizon");
+        check(all(".node[data-launch]").length===apps.length,"seven orbit targets");
+        function reachable(selector){
+          const button=one(selector);
+          check(button && button.tabIndex>=0 && !button.matches(":disabled"),selector+" focusable");
+          const r=button.getBoundingClientRect();
+          check(r.width>0 && r.height>0 && r.left>=-1 && r.top>=-1 &&
+            r.right<=w.innerWidth+1 && r.bottom<=w.innerHeight+1,selector+" fits viewport");
+          const hit=doc.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+          check(button.contains(hit),selector+" unobstructed");
+        }
+        for(const app of apps)reachable('.node[data-launch="'+app+'"]');
+        reachable("#core");
+        click("#core");
+        const palette=one("#palette");
+        check(palette.open && palette.contains(doc.activeElement),"core opens the command palette");
+        // Request the same cancelable close as Escape. Synthetic key events do not trigger it.
+        palette.requestClose();
+        check(!palette.open && mode()==="orbit","dismiss the palette without opening a window");
+        launch("studio");
+        check(mode()==="work" && one(".win-studio.active"),"open the studio from the orbit");
         check(all("[data-app]").length===7,"seven working app launchers");
         click("[data-value=dock]");
         click("[data-value=ice]");
@@ -41,6 +67,12 @@ window.onload=async()=>{
         const note=one("textarea");
         note.value="test-private-note";
         note.dispatchEvent(new w.Event("input"));
+        click(".brand");
+        check(mode()==="orbit" && one(".win-studio") && one(".win-notes"),"home keeps workspace windows");
+        launch("notes");
+        check(mode()==="work" && one(".win-notes.active textarea")===note &&
+          note.value==="test-private-note","resume the same note from the orbit");
+        check(all(".win-notes").length===1,"resume without duplicate windows");
         click("[data-app=share]");
         const url=new URL(one("[data-share-url]").value);
         const data=JSON.parse(new URLSearchParams(url.hash.slice(1)).get("profile"));
@@ -65,7 +97,25 @@ window.onload=async()=>{
         click("[data-value=bar]");
         check(doc.body.dataset.layout==="bar","switch panel");
         check(one(".win-studio .content").scrollWidth<=one(".win-studio .content").clientWidth,"controls fit");
-        results.push("shell "+frame.width);
+        const stored=()=>w.localStorage.getItem("prometheus.desktop");
+        const before=stored();
+        const link=wall=>{
+          w.history.replaceState(null,"","#profile="+encodeURIComponent(JSON.stringify({...data,wall})));
+          w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+          check(doc.body.dataset.wall===wall && !one(".shared").hidden,"preview "+wall);
+        };
+        link("ember");
+        link("iris");
+        click(".brand");
+        click("[data-form=bloom]");
+        check(stored()===before,"changing a shared scene does not overwrite local settings");
+        launch("studio");
+        click(".shared .quiet");
+        check(doc.body.dataset.layout==="bar" && !w.location.hash,"restore local settings");
+        link("sphere");
+        click(".shared .action");
+        check(JSON.parse(stored()).wall==="sphere" && !w.location.hash,"save only on confirmation");
+        results.push("orbit + shell "+frame.width);
         continue;
       }
       check(one("[data-playground]").href===new URL(de?"../../":"../../?lang=en",doc.URL).href,"playground link");
@@ -327,7 +377,7 @@ def check_desktop():
             server.shutdown()
         if result.returncode or 'data-result="ok"' not in result.stdout:
             raise RuntimeError("Desktop browser test failed "+result.stdout[:350]+" "+result.stderr[-500:])
-        print("PROMETHEUS desktop OK · DE 1366px / EN 390px / DE 320px · deep links, preferences, planner, workspace, blueprint, console, themes and windows")
+        print("PROMETHEUS desktop OK · orbit and resume DE 1366px / EN 320px · lab DE 1366px / EN 390px / DE 320px · deep links, preferences, planner, workspace, blueprint, console, themes and windows")
 
 
 if __name__ == "__main__":

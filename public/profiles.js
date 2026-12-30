@@ -2,14 +2,14 @@
 (() => {
   const values = {
     layout: ['dock', 'bar', 'tile'],
-    wall: ['ember', 'iris', 'orbit'],
+    wall: ['horizon', 'bloom', 'sphere', 'ember', 'iris', 'orbit'],
     accent: ['ember', 'amber', 'leaf', 'ice', 'iris', 'rose'],
     contrast: [false, true], motion: [true, false]
   };
   const presets = [
-    { de: 'Sonnenfinsternis', en: 'Eclipse', layout: 'dock', wall: 'ember', accent: 'ember', contrast: false, motion: true },
-    { de: 'Fokus', en: 'Focus', layout: 'tile', wall: 'iris', accent: 'ice', contrast: true, motion: false },
-    { de: 'Sternwarte', en: 'Observatory', layout: 'bar', wall: 'orbit', accent: 'leaf', contrast: false, motion: true }
+    { de: 'Singularität', en: 'Singularity', layout: 'dock', wall: 'horizon', accent: 'ember', contrast: false, motion: true },
+    { de: 'Fokus', en: 'Focus', layout: 'tile', wall: 'bloom', accent: 'ice', contrast: true, motion: false },
+    { de: 'Sternwarte', en: 'Observatory', layout: 'bar', wall: 'sphere', accent: 'leaf', contrast: false, motion: true }
   ];
   function check(input) {
     if (!input || input.format !== 'prometheus/1' ||

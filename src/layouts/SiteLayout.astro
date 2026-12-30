@@ -11,7 +11,7 @@ const url=(path:string)=>new URL(path,Astro.site);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <link rel="icon" href={base+"fire.svg"} />
+  <link rel="icon" href={base+"singularity.svg"} />
   <meta name="description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
@@ -25,7 +25,7 @@ const url=(path:string)=>new URL(path,Astro.site);
 </head>
 <body class="vera-site vera-site--inner">
   <nav class="lab-nav" aria-label="Navigation">
-    <a href={playground(lang)} data-playground>← PROMETHEUS</a>
+    <a href={playground(lang)} data-playground>← Singularity</a>
     <a href={repository}>GitHub</a>
     <a href={pathFor(other,slug)} data-language lang={other} hreflang={other}
        aria-label={de?"English":"Deutsch"}>{other.toUpperCase()}</a>

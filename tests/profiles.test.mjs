@@ -26,5 +26,5 @@ test('all allowed combinations are reproducible', () => {
       assert.deepEqual(parse(decodeURIComponent(encodeURIComponent(JSON.stringify(cfg)))),cfg);
       total++;
     }
-  assert.equal(total,216);
+  assert.equal(total,432);
 });

@@ -17,24 +17,30 @@ const repo='https://github.com/AlexanderR1991/PROMETHEUS';
 const vera='https://github.com/AlexanderR1991/Vera';
 const classic='./'+lang+'/vera-os/';
 const bar=$('#bar'), stage=$('#stage'), dock=$('#dock'), palette=$('#palette');
-const {values,presets,profile,check,parse}=Profiles;
+const {values,presets,profile,parse}=Profiles;
 const options = {
   layout: ['Dock',t('Taskleiste','Taskbar'),t('Kacheln','Tiling')],
-  wall: [t('Sonnenfinsternis','Eclipse'), 'Iris',t('Umlaufbahn','Orbit')],
+  wall: [t('Horizont','Horizon'),t('Resonanz','Resonance'),t('Sphäre','Sphere'),t('Sonnenfinsternis','Eclipse'), 'Iris',t('Umlaufbahn','Orbit')],
   accent: [t('Glut','Ember'),'Amber',t('Minze','Mint'),t('Eis','Ice'),t('Flieder','Lilac'),t('Rose','Rose')]
 };
-const tones=['#ff814d','#ffcb63','#70dfb0','#78baff','#ba9cff','#ff89b3'];
+const tones=['#f6ae79','#ffcb63','#70dfb0','#78baff','#ba9cff','#ff89b3'];
 const names={studio:t('Werkstatt','Studio'), notes:t('Notizen','Notes'), terminal:'Terminal',
-  updates:'Updates',access:t('App-Rechte','Permissions'),lab:t('Linux-Labor','Linux lab'),share:t('Mitbauen','Contribute')};
+  updates:'Updates',access:t('App-Rechte','Permissions'),lab:t('Labor','Lab'),share:t('Mitbauen','Contribute')};
 const paths={
   search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
   studio:'<path d="M3 6h5m5 0h8M3 12h10m5 0h3M3 18h3m5 0h10"/><circle cx="10.5" cy="6" r="2"/><circle cx="15.5" cy="12" r="2"/><circle cx="8.5" cy="18" r="2"/>',
-  notes:'<path d="M5 3h14a1 1 0 0 1 1 1v12l-5 5H5a1 1 0 0 1-1-1V4Z" fill="#fffcf4" stroke-width="1"/><path d="M4 8h16" stroke="#f59d16" stroke-width="2.5"/><path d="M8 12h8M8 16h5m2 5v-5h5" stroke="#977344" stroke-width="1"/>',
+  notes:'<path d="M5 3h14v14l-4 4H5Z M15 21v-4h4M8 8h8M8 12h6"/>',
   terminal:'<path d="m4 6 6 6-6 6M13 18h7"/>',
   updates:'<path d="M20 9a8 8 0 0 0-14-3L4 9m0-5v5h5m-5 6a8 8 0 0 0 14 3l2-3m0 5v-5h-5"/>',
   access:'<path d="M12 2.5c2.5 2 5 3 8 3v6q0 6-8 10-8-4-8-10v-6q4 0 8-3Z"/><path d="m8.6 12 2.4 2.4 4.5-5"/>',
   lab: Array.from({length:6},(_,i)=>'<ellipse cx="12" cy="12" rx="10" ry="3.3" transform="rotate('+i*30+' 12 12)" stroke-width=".8"/>').join(''),
   share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10.5 6-4m-6 7 6 4"/>',
+  pause:'<path d="M8 5v14M16 5v14"/>',
+  play:'<path d="M7 4v16l12-8Z"/>',
+  home:'<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="11" ry="3" transform="rotate(-32 12 12)"/>',
+  horizon:'<circle cx="12" cy="12" r="7"/><path d="m1 14 4-1m14-2 4-1"/>',
+  bloom:Array.from({length:3},(_,i)=>'<ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate('+i*60+' 12 12)" stroke-width="1"/>').join(''),
+  sphere:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   plus:'<path d="M12 4v16M4 12h16"/>', close:'<path d="m6 6 12 12M6 18 18 6"/>',
   min:'<path d="M5 12h14"/>',max:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
   go:'<path d="M4 12h16m-7-7 7 7-7 7"/>',ext:'<path d="M5 19 19 5M6 5h13v13"/>',
@@ -63,21 +69,21 @@ function toast(message){
 }
 function get(key){try{return localStorage.getItem('prometheus.'+key)}catch{return null}}
 function put(key,value){try{localStorage.setItem('prometheus.'+key,value);return true}catch{return false}}
-const shared = new URLSearchParams(location.hash.slice(1)).get('profile');
-const fallback = parse(get('desktop')) || profile(presets[0]);
-let cfg=parse(shared)||fallback;
+let own=parse(get('desktop'))||profile(presets[0]);
+let cfg=own, preview=false;
 let note=get('note')||'', workspace=0, z=10;
 const windows=new Map(), shortcuts=new Map(), spaces=[];
 const narrow=matchMedia('(max-width: 700px)');
 document.documentElement.lang=lang;
 stage.setAttribute('aria-label',t('Arbeitsfläche','Desktop'));
 dock.setAttribute('aria-label',t('Anwendungen','Applications'));
-const brand=button('PROMETHEUS',()=>openApp('lab'),'brand');
-brand.insertAdjacentHTML('afterbegin','<img width="23" height="27" alt="" src="fire.svg">');
+const brand=button('Singularity',()=>home(),'brand');
+brand.title=t('Zur Singularität','Return to the orbit');
+brand.insertAdjacentHTML('afterbegin','<img width="40" height="40" alt="" src="singularity.svg">');
 const switcher=el('div','switcher');
 for(let i=0;i<3;i++){
   const space=button(t('Arbeitsfläche ','Workspace ')+(i+1),()=>switchSpace(i),'space');
-  space.lastChild.textContent=String(i+1);spaces.push(space);switcher.append(space);
+  space.lastChild.textContent='0'+(i+1);spaces.push(space);switcher.append(space);
 }
 const clock=el('time');
 const changeLang=button(t('English','Deutsch'),()=>{
@@ -85,8 +91,86 @@ const changeLang=button(t('English','Deutsch'),()=>{
 },'locale');
 changeLang.lastChild.textContent=lang.toUpperCase();
 const search=button(t('Apps suchen','Find apps')+' · Ctrl K',launch,'search','search',false);
-const build=button(names.share,()=>openApp('share'),'build','share');
-bar.append(brand,el('span','edition','OS Playground'),switcher,search,build,changeLang,clock);
+
+const project=link('PROMETHEUS',repo);project.className='edition';
+search.append(el('kbd','',t('Strg K','Ctrl K')));
+const back=button(t('Orbit','Orbit'),()=>home(),'back','home');
+bar.append(brand,back,switcher,search,changeLang,clock);
+const orbit=$('#orbit'), instruments=$('#instruments');
+orbit.setAttribute('aria-label',t('Orbit der Werkzeuge','Tool orbit'));
+const nodes=new Map();
+const details={
+  studio:t('Gestalte deine Oberfläche.','Design your workspace.'),
+  notes:t('Halte einen Gedanken lokal fest.','Write down an idea locally.'),
+  terminal:t('Berechne die Bahnen mit 36 oder 37.','Compute paths with 36 or 37.'),
+  updates:t('Probiere einen Fehlstart aus.','Try a failed boot.'),
+  access:t('Gib einmalig Zugriff auf Beispieldaten.','Try one-time access to sample data.'),
+  lab:t('Erkunde die Linux-Versuche aus Vera.','Explore Linux experiments from Vera.'),
+  share:t('Teile deinen Entwurf und schlage Ideen vor.','Share your design and suggest ideas.')
+};
+const core=button(t('Suche öffnen','Open search'),launch,'','search',false);
+core.id='core';
+orbit.append(core);
+const caption=el('span','hint'),readout=el('output','readout');
+const formPicker=el('div','forms');
+const projection=el('strong','projection');
+const controls=el('div','controls');
+const play=button('Pause',()=>{
+  apply({...cfg,motion:!cfg.motion});
+},'motion','pause',false);
+const prefers=matchMedia('(prefers-reduced-motion: reduce)');
+let graph=null;
+const view=()=>values.wall.indexOf(cfg.wall)<3?cfg.wall:'horizon';
+function hint(){
+  caption.textContent=t('Ziehen zum Drehen · Rad zum Zoomen','Drag to rotate · Scroll to zoom');
+  graph?.select(null);
+}
+const angles=[211,256,309,357,47,104,151];
+Object.entries(names).forEach(([id,label],i)=>{
+  const angle=angles[i], a=angle*Math.PI/180;
+  const n=button(label,()=>openApp(id),'node '+(Math.cos(a)<0?'west':'east'));
+  n.removeAttribute('title');n.dataset.launch=id;
+  n.style.setProperty('--x',Math.cos(a).toFixed(5));n.style.setProperty('--y',Math.sin(a).toFixed(5));
+  const tag=el('span','legend');
+  tag.append(el('small','','0'+(i+1)),n.lastChild);
+  const mark=el('i','pin');
+  n.append(mark,el('i','leader'),tag);
+  const show=()=>{caption.textContent=details[id];graph?.select(angle)};
+  n.onpointerenter=show;n.onfocus=show;n.onpointerleave=hint;n.onblur=hint;
+  nodes.set(id,n);orbit.append(n);
+});
+const face=el('div','face');
+face.append(project,caption);
+for(const [i,name] of values.wall.slice(0,3).entries()){
+  const b=button(options.wall[i],()=>apply({...cfg,wall:name}),'form',name,false);
+  b.dataset.form=name;formPicker.append(b);
+}
+formPicker.append(projection);
+controls.append(readout,button(t('Verkleinern','Zoom out'),()=>graph?.zoom(-.1),'','min',false),
+  button(t('Vergrößern','Zoom in'),()=>graph?.zoom(.1),'','plus',false),
+  button(t('Ansicht zurücksetzen','Reset view'),()=>graph?.reset(),'','undo',false),play);
+instruments.append(face,formPicker,controls);
+function home(){
+  setMode('orbit');core.focus({preventScroll:true});
+}
+function setMode(mode){
+  const was=document.body.dataset.mode;
+  document.body.dataset.mode=mode;
+  stage.inert=dock.inert=mode==='orbit';
+  orbit.inert=instruments.inert=mode==='work';
+  if(was!==mode){hint();refreshField()}
+}
+function refreshField(){
+  const moving=cfg.motion&&!prefers.matches;
+  play.setAttribute('aria-label',moving?t('Anhalten','Pause'):t('Abspielen','Play'));
+  play.disabled=prefers.matches;
+  play.title=prefers.matches?t('Bewegung im System deaktiviert','Motion disabled by system'):play.getAttribute('aria-label');
+  play.innerHTML=icon(moving?'pause':'play');
+  all('[data-form]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.form===view())));
+  projection.textContent=options.wall[values.wall.indexOf(view())];
+  graph?.set(view(),moving,tones[values.accent.indexOf(cfg.accent)]);
+}
+prefers.addEventListener('change',refreshField);
 function tick(){
   const date=new Date();
   clock.textContent=date.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
@@ -114,6 +198,10 @@ function focusWin(w){
     shortcuts.get(id).classList.toggle('running',+node.dataset.space===workspace);
   }
   empty.hidden=!!top;
+  for(const [id,n] of nodes){
+    const w=windows.get(id);
+    n.classList.toggle('running',!!w&&+w.dataset.space===workspace);
+  }
 }
 function switchSpace(i){
   workspace=i;
@@ -122,11 +210,11 @@ function switchSpace(i){
   arrange();
 }
 function minimize(w){
-  w.dataset.min='true';w.hidden=true;arrange();shortcuts.get(w.dataset.id).focus();
+  w.dataset.min='true';w.hidden=true;arrange();if(!front())return home();shortcuts.get(w.dataset.id).focus();
 }
 function closeWin(w){
   const id=w.dataset.id;
-  windows.delete(id);w.remove();shortcuts.get(id).classList.remove('running');arrange();shortcuts.get(id).focus();
+  windows.delete(id);w.remove();shortcuts.get(id).classList.remove('running');arrange();if(!front())return home();shortcuts.get(id).focus();
 }
 function move(w,x,y){
   w.style.left=Math.max(0,Math.min(x,stage.clientWidth-w.offsetWidth))+'px';
@@ -149,6 +237,7 @@ function arrange(){
 }
 function openApp(id){
   if(!Object.hasOwn(names,id))return;
+  setMode('work');
   let w=windows.get(id);
   if(w){
     w.dataset.space=String(workspace);w.dataset.min='false';w.hidden=false;
@@ -189,11 +278,12 @@ function apply(next,save=true){
   document.body.classList.toggle('contrast',cfg.contrast);
   document.body.classList.toggle('reduce',!cfg.motion);
   document.body.style.setProperty('--accent',tones[values.accent.indexOf(cfg.accent)]);
-  if(save){
-    if(location.hash.startsWith('#profile=')) history.replaceState(null,'',location.pathname+location.search);
+  refreshField();
+  if(save&&!preview){
+    own=cfg;
     if(!put('desktop',JSON.stringify(cfg))) toast(t('Nur in diesem Fenster gespeichert.','Saved in this window only.'));
-    all('.shared').forEach(x=>x.remove());
   }
+  all('.shared').forEach(x=>x.hidden=!preview);
   all('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(String(cfg[b.dataset.choice])===b.dataset.value)));
   all('[data-toggle]').forEach(b=>b.setAttribute('aria-checked',String(cfg[b.dataset.toggle])));
   all('.blueprint').forEach(e=>e.textContent=description());
@@ -228,7 +318,11 @@ function launch(){
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();launch()}
   if(palette.open)return;
-  if(e.key==='Escape'&&front())minimize(front());
+  if(document.body.dataset.mode==='orbit'&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight')graph?.orient(e.key==='ArrowLeft'?-.09:.09,0);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp')graph?.orient(0,e.key==='ArrowDown'?.05:-.05);
+    if(e.key==='+'||e.key==='-')graph?.zoom(e.key==='+'?.07:-.07);
+  }else if(e.key==='Escape')home();
   if(e.altKey&&['1','2','3'].includes(e.key)){e.preventDefault();switchSpace(Number(e.key)-1)}
 });
 function line(text,fn,glyph){
@@ -242,13 +336,15 @@ function studio(box){
     '<rect x="8" y="5" width="45" height="17" rx="2"/><path d="M2 28h58M6 32h3m4 0h3m4 0h3" stroke-width="2"/>',
     '<rect x="6" y="4" width="24" height="27" rx="2"/><rect x="34" y="4" width="22" height="12" rx="2"/><rect x="34" y="20" width="22" height="11" rx="2"/>'
   ];
-  box.append(el('h1','',t('Dein Desktop','Your desktop')),
+  box.append(el('h1','',t('Dein Entwurf','Your design')),
     el('p','lead',t('Gestalte deinen Linux-Entwurf direkt im Browser.','Design your Linux desktop right in the browser.')));
-  if(location.hash.startsWith('#profile=')&&parse(shared)){
-    const row=el('div','row shared');
-    row.append(button(t('Übernehmen','Keep design'),()=>apply(cfg),'action'),button(t('Zurück zu meinem','Restore mine'),()=>apply(fallback),'quiet'));
-    box.append(row);
-  }
+  const sharedBar=el('div','shared');
+  const row=el('div','row');
+  row.append(button(t('Übernehmen','Keep design'),()=>endPreview(true),'action'),
+    button(t('Zurück zu meinem','Restore mine'),()=>endPreview(false),'quiet'));
+  sharedBar.append(el('p','small',t('Vorschau · Änderungen bleiben bis zur Übernahme vorläufig.',
+    'Preview · Changes stay temporary until you keep this design.')),row);
+  box.append(sharedBar);
   for(const key of ['layout','wall','accent']){
     section({layout:t('Fenster & Leiste','Windows & panel'),wall:t('Hintergrund','Wallpaper'),accent:t('Akzentfarbe','Accent colour')}[key],box);
     const group=el('div','group '+key);
@@ -259,7 +355,10 @@ function studio(box){
       },'choice','',key==='layout');
       b.dataset.choice=key;b.dataset.value=value;
       if(key==='layout')b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 62 36" aria-hidden="true" fill="#ffffff0e" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">'+diagrams[i]+'</svg>');
-      else b.innerHTML=icon('check');
+      else if(key==='wall'&&i<3){
+        b.classList.add('scene');
+        b.innerHTML=icon(value);b.append(el('span','',options[key][i]));
+      }else b.innerHTML=icon('check');
       if(key==='accent')b.style.backgroundColor=tones[i];
       group.append(b);
     });
@@ -337,7 +436,7 @@ function terminal(box){
   box.append(out,form);
 }
 function lab(box){
-  box.append(el('h2','','PROMETHEUS'),el('p','',t(
+  box.append(el('h2','','Singularity'),el('p','',t(
     'Ein offener Spielplatz für Linux. Prüfe, wie sich eine Idee im Alltag anfühlt. Schlage einen Versuch vor, den andere wiederholen können.',
     'An open playground for Linux. Try an idea in everyday use, then propose a test others can repeat.')));
   section(t('Im Browser testen','Test in your browser'),box);
@@ -369,6 +468,24 @@ function renderApp(id,root){
     box.append(area,status);
   }else ({studio,terminal,share,lab})[id](box);
 }
-apply(cfg,false);switchSpace(0);openApp('studio');
-if(shared!==null&&!parse(shared))toast(t('Ungültiger Link. Eigenes Profil geladen.','Invalid link. Loaded your own profile.'));
+graph=Singularity.mount({base:$('#horizon'),live:$('#dust'),measure:(angle,zoom)=>{
+  readout.textContent=angle+'°  /  '+Math.round(100*zoom)+'%';
+}});
+hint();apply(cfg,false);switchSpace(0);setMode('orbit');
+function endPreview(keep){
+  preview=false;
+  history.replaceState(null,'',location.pathname+location.search);
+  apply(keep?cfg:own,keep);
+}
+function readLink(){
+  const raw=new URLSearchParams(location.hash.slice(1)).get('profile');
+  if(raw===null&&!preview)return;
+  const next=parse(raw);
+  preview=!!next;
+  apply(next||own,false);
+  if(next)openApp('studio');
+  else if(raw!==null)toast(t('Ungültiger Link. Eigenes Profil geladen.','Invalid link. Loaded your own profile.'));
+}
+window.addEventListener('hashchange',readLink);
+readLink();
 })();

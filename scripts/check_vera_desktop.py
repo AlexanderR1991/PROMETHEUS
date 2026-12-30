@@ -14,6 +14,8 @@ DIST = Path(__file__).resolve().parents[1] / "dist"
 PREFIX = "/PROMETHEUS/"
 HARNESS = r"""<!doctype html><meta charset="utf-8">
 <body data-result="pending">
+<iframe data-shell="de" width="1366" height="768" src="index.html"></iframe>
+<iframe data-shell="en" width="320" height="640" src="index.html?lang=en"></iframe>
 <iframe width="1366" height="850" src="de/vera-os/"></iframe>
 <iframe width="390" height="810" src="en/vera-os/"></iframe>
 <iframe width="320" height="700" src="de/vera-os/"></iframe>
@@ -30,6 +32,42 @@ window.onload=async()=>{
       const all=q=>[...doc.querySelectorAll(q)];
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
       const id=frame.dataset.link, de=doc.documentElement.lang==="de";
+      if(frame.dataset.shell){
+        check(doc.documentElement.lang===frame.dataset.shell, "desktop language");
+        check(all("[data-app]").length===7,"seven working app launchers");
+        click("[data-value=dock]");
+        click("[data-value=ice]");
+        click("[data-app=notes]");
+        const note=one("textarea");
+        note.value="test-private-note";
+        note.dispatchEvent(new w.Event("input"));
+        click("[data-app=share]");
+        const url=new URL(one("[data-share-url]").value);
+        const data=JSON.parse(new URLSearchParams(url.hash.slice(1)).get("profile"));
+        check(data.accent==="ice" && data.layout==="dock" && !url.href.includes(note.value),"only display preferences travel");
+        check(new URL(one("[data-issue]").href).searchParams.get("body").includes(url.href),"proposal is reproducible");
+        click("[data-app=updates]");
+        click("[data-control=reset]");
+        click("[data-control=fault]");
+        click("[data-control=stage]");
+        click("[data-control=boot]");
+        check(one(".pl-failed") && one(".pl-live"),"previous version preserved");
+        click("[data-app=access]");
+        click(".win-access [data-control=reset]");
+        click("[data-control=open]");
+        click("[data-control=once]");
+        click("[data-control=open]");
+        check(one("[data-control=grant]"),"one-time grant expires");
+        click("[data-control=deny]");
+        click("[data-app=studio]");
+        click("[data-value=tile]");
+        if(+frame.width>700)check(all(".tiled").length>1,"windows tile");
+        click("[data-value=bar]");
+        check(doc.body.dataset.layout==="bar","switch panel");
+        check(one(".win-studio .content").scrollWidth<=one(".win-studio .content").clientWidth,"controls fit");
+        results.push("shell "+frame.width);
+        continue;
+      }
       check(one("[data-playground]").href===new URL(de?"../../":"../../?lang=en",doc.URL).href,"playground link");
       if(id) {
         const panel=one("#"+id);

@@ -67,7 +67,7 @@ const zero=profile("vera","Plasma","none",false);
 
   <section class="vos-grid vos-cover" id="einheit" aria-labelledby="os-title">
     <div>
-      <p class="vos-meta">Vera OS &nbsp; / &nbsp; {t("Offener Systementwurf","Open system design")} 0.1</p>
+      <p class="vos-meta">PROMETHEUS &nbsp; / &nbsp; {t("Offener Systementwurf","Open system design")} 0.1</p>
       <h2 id="os-title">{title}</h2>
       <p class="vos-lead">{t("Stell dir die Menschheit als eine Kugel aus Lichtpunkten vor. Einer davon bist du.","Imagine humanity as a sphere of light. One of those points is you.")}</p>
       <p>{t("Welchen Weg müssten wir gehen, um jeden Menschen genau einmal zu erreichen? Wir lassen alle Punkte an ihrem Platz und ändern nur die Regel, die sie verbindet.",
@@ -108,8 +108,8 @@ const zero=profile("vera","Plasma","none",false);
         {examples.map(n=><button type="button" data-number={n} aria-pressed={n===28?"true":"false"}>{n}</button>)}
       </div>
       <p class="vos-lead">{t("Für ein Betriebssystem entscheidest du, worauf es ankommt. Wir müssen dir zeigen können, ob es sein Versprechen hält.","For an operating system, you decide what matters. We must be able to show you whether it keeps its promises.")}</p>
-      <p>{t("Hier kannst du vier Modelle ausprobieren. Vera OS ist ein Entwurf. Die Live-Konsole hat bereits gebootet. Der Desktop ist noch in Planung. Alle Versuche laufen im Browser und ändern nichts an deinem System.",
-        "Try four models below. Vera OS is a proposal. The live console has booted. The desktop is still a design. The experiments run in your browser and leave your system unchanged.")}</p>
+      <p>{t("Hier kannst du vier Modelle ausprobieren. PROMETHEUS ist ein Entwurf. Die Live-Konsole hat bereits gebootet. Der Desktop ist noch in Planung. Alle Versuche laufen im Browser und ändern nichts an deinem System.",
+        "Try four models below. PROMETHEUS is a proposal. The live console has booted. The desktop is still a design. The experiments run in your browser and leave your system unchanged.")}</p>
     </div>
     <div aria-live="polite">
       {dials.map(({n,parts,sum,label,pieces})=><figure data-ratio={n} hidden={n!==28}>
@@ -137,7 +137,7 @@ const zero=profile("vera","Plasma","none",false);
         "You want to keep Arch and need Ubuntu tools for a project. In portable mode your distribution keeps control of the host. Vera describes the requested environment in a plain text file.")}</p>
       <div class="vos-live vos-fields">
         <label>{t("System","System")}<select id="os-host">
-          <option value="vera">{t("Vera OS entwerfen","Design Vera OS")}</option>
+          <option value="vera">{t("PROMETHEUS entwerfen","Design PROMETHEUS")}</option>
           <option value="arch">{t("Arch Linux behalten","Keep Arch Linux")}</option>
           <option value="debian">{t("Debian behalten","Keep Debian")}</option>
           <option value="nixos">{t("NixOS behalten","Keep NixOS")}</option>

@@ -26,8 +26,8 @@ export function respond(input,lang,profile) {
   }
   switch(cmd) {
     case "p": return profile;
-    case "i": return t("Vera OS · Browsermodell\nStarttest in QEMU · x86_64 · BIOS + UEFI",
-      "Vera OS · Browser model\nBoot test in QEMU · x86_64 · BIOS + UEFI");
+    case "i": return t("PROMETHEUS · Browsermodell\nStarttest in QEMU · x86_64 · BIOS + UEFI",
+      "PROMETHEUS · Browser model\nBoot test in QEMU · x86_64 · BIOS + UEFI");
     case "help": return t("36, 37   Bahn berechnen\np        Profil lesen\ni        Über die Vorschau\nclear    Anzeige leeren",
       "36, 37   Compute an orbit\np        Read profile\ni        About this preview\nclear    Clear display");
     case "clear": case "": return "";

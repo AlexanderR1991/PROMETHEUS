@@ -10,7 +10,7 @@ a.vera-project {
   color:var(--muted);
 }
 .vera-project svg {color:#f5f4f1}
-.vera-project i {font:italic 1.24rem/1 var(--serif);color:#ffc597;letter-spacing:0}
+.vera-project i {font:italic 1.24rem/1 var(--serif);color:var(--accent,var(--copper));letter-spacing:0}
 .vera-project:is(:hover,:focus-visible) {color:#f5f4f1}
 .vera-project:is(:hover,:focus-visible) i {text-decoration:underline 1px;text-underline-offset:.18em}
 @media (prefers-reduced-motion:no-preference) {

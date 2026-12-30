@@ -32,6 +32,9 @@ window.onload=async()=>{
       const all=q=>[...doc.querySelectorAll(q)];
       const check=(v,name)=>{if(!v) throw Error(frame.width+" "+name)};
       const id=frame.dataset.link, de=doc.documentElement.lang==="de";
+      const vera=one(".brand + a.vera-project");
+      check(vera && vera.href==="https://alexanderr1991.github.io/Vera/"+doc.documentElement.lang+"/","localised Vera link");
+      check(vera.getAttribute("aria-label")==="a Vera Project" && vera.clientHeight>=40,"Vera label and touch target");
       if(frame.dataset.shell){
         check(doc.documentElement.lang===frame.dataset.shell, "desktop language");
         const mode=()=>doc.body.dataset.mode;
@@ -51,6 +54,7 @@ window.onload=async()=>{
           check(button.contains(hit),selector+" unobstructed");
         }
         for(const app of apps)reachable('.node[data-launch="'+app+'"]');
+        reachable(".vera-project");
         reachable("#core");
         click("#core");
         const palette=one("#palette");
@@ -61,6 +65,7 @@ window.onload=async()=>{
         check(one('.readout').textContent.includes('23°') && one('.readout').textContent.includes('67%'),"default view");
         check(!one('script[src*="profiles"],[data-choice],[data-layout],[data-form]'),"single identity");
         click(".guide");
+        reachable(".vera-project");
         check(mode()==="work" && one(".win-studio h1"),"guide opens the studio");
         check(one(".win-studio a[href*='0001-wayland.md']"),"open proposal");
         check(one(".win-studio a[href*='vera-os/']").href===new URL(de?"de/vera-os/":"en/vera-os/",doc.URL).href,"blueprint");

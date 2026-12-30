@@ -85,7 +85,11 @@ const search=button(t('Apps suchen','Find apps')+' · Ctrl K',launch,'search','s
 const project=link('PROMETHEUS',repo);project.className='edition';
 search.append(el('kbd','',t('Strg K','Ctrl K')));
 const back=button('Orbit',()=>home(),'back','home');
-bar.append(brand,back,switcher,search,changeLang,clock);
+const vera=$('.vera-project',bar);
+vera.href='https://alexanderr1991.github.io/Vera/'+lang+'/';
+vera.hreflang=lang;
+bar.prepend(brand);
+bar.append(back,switcher,search,changeLang,clock);
 const orbit=$('#orbit'), instruments=$('#instruments');
 orbit.setAttribute('aria-label',t('Orbit der Werkzeuge','Tool orbit'));
 const details={
@@ -381,7 +385,7 @@ function lab(box){
     'These tests check the browser model. Recovery and app isolation on an installed system require separate verification.')),
     link(t('Prüfschritte im Quellcode','Read the test steps'),repo+'/blob/main/public/trials.js'),
     link(t('Linux in QEMU starten','Boot Linux in QEMU'),boot),
-    link(t('Zurück zu Vera','Back to Vera'),'https://alexanderr1991.github.io/Vera/'+lang+'/'));
+    link(t('Zurück zu Vera','Back to Vera'),vera.href));
 }
 function terminal(box){
   intro(box,t('Konsole im Browser','Browser console'),t('Hier laufen nur die unten genannten Befehle. Mit 36 und 37 vergleichst du zwei Wege durch 1.200 Punkte.', 'Only the commands below work here. Compare paths through 1,200 points with 36 and 37.'));

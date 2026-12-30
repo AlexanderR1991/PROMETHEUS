@@ -5,15 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0b">
   <meta name="description" content="Baue deinen Linux-Desktop im Browser. Probiere Fenster, Updates und App-Rechte aus und teile deinen Entwurf mit der Community.">
-  <title>PROMETHEUS · OS Playground</title>
-  <link rel="icon" href="fire.svg">
+  <title>Singularity · PROMETHEUS</title>
+  <meta property="og:title" content="Singularity · PROMETHEUS">
+  <meta property="og:description" content="Sieben Werkzeuge auf einer Umlaufbahn. Gestalte deinen Linux-Desktop und teile deinen Entwurf.">
+  <meta property="og:image" content="https://alexanderr1991.github.io/PROMETHEUS/singularity.jpg">
+  <meta property="og:image:alt" content="Sieben Werkzeuge um ein schwarzes Zentrum mit feinen Lichtbahnen">
+  <link rel="icon" href="singularity.svg">
   <link rel="stylesheet" href="shell.css">
   <link rel="stylesheet" href="experiments.css">
   <script defer src="profiles.js"></script>
   <script defer src="experiments.js"></script>
+  <script defer src="gravity.js"></script>
   <script defer src="shell.js"></script>
 </head>
-<body>
+<body data-mode="orbit">
+  <div id="field"><canvas id="horizon" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas></div>
+  <nav id="orbit"></nav>
+  <footer id="instruments"></footer>
   <header id="bar"></header>
   <main id="stage"></main>
   <nav id="dock"></nav>
